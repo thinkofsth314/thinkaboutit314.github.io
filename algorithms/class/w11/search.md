@@ -119,7 +119,7 @@ $$
     - 根据斐波那契数列的公式，上限大概是O(logn)
   
 ### 平衡二叉树的构造
-- 先按照给的顺序构造。出现最小不平衡子树时，调整。
+- 先按照给的顺序构造。**出现最小不平衡子树时，调整**。
   - 从插入结点开始向上计算各结点的平衡因子，如果出现平衡因子绝对值大于1的结点，则开始调整
 - 最小不平衡子树的分类
   - LL
@@ -128,9 +128,48 @@ $$
   - LR
 
 #### LL型
-- 找到最小不平衡子树的**根结点A**，它的平衡因子为2.如果新加入的结点是A**左孩子的左孩子**，就为LL型
-- 调整：
-  - 
+- 找到最小不平衡子树的**根结点A**，它的平衡因子为2.如果新加入的结点是A**左孩子的左子树（平衡）的孩子**，就为LL型
+- 调整：**右旋**
+  - 把A向右旋转，让A的左孩子B变成新的根结点。
+  - 此时B的右子树BR和A调整后的位置重叠了，所以把BR按照查找树的规则重新放置，放在旋转后A的左孩子位置
+  - <img width="377" height="179" alt="image" src="https://github.com/user-attachments/assets/596b6e56-e87c-4057-a755-014bf9ba7e48" />
+
+#### RR型
+- 完全和LL型对称。只需要**左旋**，B的左孩子放在A的右子树即可
+- <img width="383" height="212" alt="image" src="https://github.com/user-attachments/assets/4e2756af-70e2-4391-a9db-497b64663c3c" />
+
+#### LR型
+- A为最小不平衡子树的根，新加入了左孩子的右子树的孩子（从A往新节点走，第一步往左，第二步往右）
   
+- <img width="410" height="221" alt="image" src="https://github.com/user-attachments/assets/5676c5cd-8021-476f-a9fe-c6ba0a5a9888" />
+
+
+- 调整：**先对B左旋，再对A右旋**
+  - 先对B左旋：把C旋到A的左子树上，C的左子树接到B的右子树
+  - 再对A右旋，把C的右子树接到A的左子树上
+ 
+
+#### RL型
+**先对B右旋，再对A左旋**
+<img width="413" height="227" alt="image" src="https://github.com/user-attachments/assets/cfcf8853-7282-4b1d-84f6-37dab9f31370" />
+
+
+# 散列表
+
+## 基本思想：用空间换时间
+- 在**记录的存储地址和关键码之间建立对应关系**。
+  - 查找一个为O(1)
+  - eg、查找1~1000中任一个数是否在列表里。可以创造一个1001大小的数组，每个数是否存了记录为0 or 1
+
+## 概念
+- <img width="368" height="50" alt="image" src="https://github.com/user-attachments/assets/f9f0302b-8a13-4360-8588-10fdca244fc4" />
+
+- <img width="359" height="56" alt="image" src="https://github.com/user-attachments/assets/d4ad6133-3ec3-4eef-8fcd-499309eb5a84" />
+
+  - 散列地址：散列函数所得的存储地址
+
+
+
+
 
 
