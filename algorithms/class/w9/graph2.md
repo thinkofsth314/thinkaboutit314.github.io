@@ -1,381 +1,567 @@
-# 图2：最小生成树，最短路径算法、AOV，AOE网
+# 图2：最小生成树、最短路径算法、AOV 网和 AOE 网
 
+第 6.3–6.5 节　·　[图1　逻辑结构、存储、遍历](./graph.md)
 
-# 一、最小生成树
+记 n 为顶点数，e 为边数。先看题目要求优化的量。
 
-## 定义
+| 问题 | 要求 |
+| --- | --- |
+| [最小生成树](#一最小生成树) | 用 n−1 条边连接所有顶点，使**所选边的总权值最小**。 |
+| [最短路径](#二最短路径算法) | 在给定起点和终点之间，找一条**路径长度最小**的路径。 |
+| [AOV 网与拓扑排序](#1aov-网和拓扑排序) | 排列全部顶点，使**每一项先后约束**都得到满足。 |
+| [AOE 网与关键路径](#2aoe-网和关键路径) | 在允许并行的工程中，找出**决定最短工期的最长路径**。 |
 
-* **生成树的代价**：设G=(V,E)是一个**无向连通网**。生成树上各边的权值之和称为该生成树的代价
-* **最小生成树**：在G的所有生成树中，代价最小的生成树
-  
-## MST性质
-  - 若G(V,E)是一个无向连通网，U是顶点集V的一个非空子集，(u,v)是一条具有**最小权值**的边，u∈U,v∈V-U，则**必然存在一棵包含边(u,v)的最小生成树**
-  - 
-## prim算法
-### 思路
-  - 先选定G中一个任意顶点A，此时U={A}.
-  - 取与A邻接，且边的权值最小的点，设为B,将U扩为{A,B}，再看U连到V-U权值最小的边。设这条边是(B,C),则将U扩为{A,B,C}
-  - 继续扩张，直到V-U为空。此时之前的流程选出来的边加上所有顶点就是最小生成树
-    
-### 代码实现
-- 存储：邻接矩阵
-  
-- 1、建立三个数组
-  - bool isInU[numVer]:顶点是否已经进入U
-  - int dist[numVer]：从U接到V-U的最小边的权值
-  - int from[numVer]：最小权值边在U里的端点
- 
-- 2、初始化
-  - 一开始只在U放入第0个顶点
-  - i从0到numVer：isInU[i]=false
-  - dist[i]初始化为0到第i个顶点的边权值，如果没有边就为-1
-  - 如果0到i有边：from[i]=0，没有边：from[i]=-1
+## 一、最小生成树
 
-- 3、不断加入U
-  - 循环的结束条件：U里的顶点=numVer
-  - 初始化最小距离minDist=-1,最小距离对应的在V-U的顶点minInd=-1
-  - 1、找最小边和对应顶点，用minInd表示
-  - 2、将minInd加入U，对应边也加入
-  - 3、更新
-    - dist[i]=第二步加入的minInd到i的边权值
-    - from[i]=minInd
-    - 若没有仍然填-1
+### 1、定义与 MST 性质（第 86–87 页）
 
+设 G = (V, E) 是一个**无向连通网**。
 
-``` cpp
+- **生成树**是包含 G 中**全部顶点**的一个**极小连通子图**，恰有 n−1 条边。
+- **生成树的代价**是这棵生成树上**各边的权值之和**。
+- **最小生成树（MST）**是在 G 的**所有生成树中代价最小**的生成树。最小代价是确定的，达到这个代价的树可能有多棵。例如用最低总造价把 n 个城市连成通信网络。
 
-AMGraph<T>* PrimMST(){
+**MST 性质**　设 U 是顶点集 V 的一个**非空真子集**。若边 (u, v) 满足 u ∈ U、v ∈ V − U，且它在**所有一端在 U、另一端在 V − U 的边**中权值最小，则**必存在一棵包含 (u, v) 的最小生成树**。
 
-  // 默认连通无向图
-  T* arr = new T[numVer];
-  for(int i=0;i<numVer;i++){
-      arr[i] = verList.getEleAtPos(i);
-  }
-  AMGraph<T>* amg = new AMGraph<T>(arr,numVer,false);
+> 选边时先限定范围，再比较边权。若有多条并列最轻的跨界边，每一条都能出现在某棵最小生成树中。若它是唯一最轻的跨界边，则每棵最小生成树都包含它。
 
-  bool isInU[numVer];//顶点是否已经进入U
-  int dist[numVer];//从U接到V-U的最小权值边
-  int from[numVer]; //最小权值边在U里的端点
+**为什么成立？** 取一棵最小生成树 T。如果 (u, v) 已在 T 中，结论成立。否则把它加入 T 就形成一个环。沿 T 中原来从 u 到 v 的路径走，必然还有一条边跨过 U 和 V − U。删去这条边，仍然连通且无环。加入边的权值不大于删去边的权值，新树的代价就不会变大，因而也是最小生成树。
 
-  //初始化
-  for(int i=1;i<numVer;i++){
-      isInU[i] = false;//所有顶点都没加入U
+### 2、普里姆（Prim）算法
 
-      //一开始只把第0个顶点放入，所以距离初始化成别的顶点和0的距离，没有就是-1
-      dist[i] = (adjMatrix[0][i] !=0 ? adjMatrix[0][i] : -1);
+#### 思路
 
-      
-      from[i] = (adjMatrix[0][i] != 0 ? 0 : -1);
-  }
+1. 先选定 G 中任意一个顶点 A，此时 U = {A}，已选边集 TE 为空。
+2. 在所有连接 **U 和 V − U** 的边中选一条权值最小的边 (u, v)。把边加入 TE，把原来在 U 外的顶点 v 加入 U。
+3. 继续扩张，直到 U = V。共加入 n−1 条边，此时 T = (V, TE) 就是一棵最小生成树。
 
-  int numU = 1;//进入U的顶点数
-  
-  while(numU < numVer){
-      int minDist = -1;//初始化最小距离
-      int minInd = -1;//V-U里面最小边对应的顶点
+**每次都要看整个 U 连出去的边。** 如果只看刚加入的顶点，就可能错过前几轮已有的更小候选边。
 
-      for(int i=1;i<numVer;i++){
+#### 用三个数组记住候选边
 
-          if(isInU[i]) continue;//不看在U里面的点
-          if(dist[i]==-1) continue;//没有边就过
+采用邻接矩阵。对 V − U 中的每个顶点 i，只保留从 U 连到它的最轻边。
 
+| 自己代码里的数组 | 课件写法 | 含义 |
+| --- | --- | --- |
+| `isInU[i]` | i 是否属于 U | 顶点 i 是否已选 |
+| `dist[i]` | `shortEdge[i].lowcost` | 从 U 接到 i 的最小**单条边权**，无边时为 ∞ |
+| `from[i]` | `shortEdge[i].adjvex` | 该候选边在 U 里的端点下标，无候选边时为 −1 |
 
-          if(minDist==-1 || dist[i] < minDist){
-              minDist = dist[i];
-              minInd = i;
-          }
-      }
+初始化时只把第 0 个顶点放入 U，`dist[i]` 取 0 到 i 的直接边权，有边时 `from[i] = 0`。每轮在集合外选 `dist` 最小的顶点 k，加入边 `(from[k], k)` 和顶点 k。
 
+**更新**时，对仍在 U 外的 i，只有当 k 到 i 有边且这条边更轻（或原先没有候选边）才同时改写 `dist[i]` 和 `from[i]`。若 k 到 i 无边，保留原候选边。
 
-      isInU[minInd] = true;//V-U的最小边顶点入U
-      numU++;
-      amg->addEdge(verList.getEleAtPos(minInd), verList.getEleAtPos(from[minInd]), minDist);
-      //amg->printGraph();
+#### 例　从 A 开始（第 89–97 页）
 
+原图有 9 条边，按权值排列为 BE(12)、CD(17)、AF(19)、CF(25)、DF(25)、EF(26)、AB(34)、DE(38)、AC(46)。表中 `F/25` 表示 `from = F`、`dist = 25`，横线表示该点已选。
 
-      //更新
-      for(int i=1;i<numVer;i++){
-          if(isInU[i]) continue;
-          if(adjMatrix[minInd][i]==0) continue;//没有边就过
+| 本轮加入后 U 中的顶点 | B | C | D | E | F | 下一条边 |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | A/34 | A/46 | ∞ | ∞ | A/19 | AF |
+| A、F | A/34 | F/25 | F/25 | F/26 | — | FC |
+| A、F、C | A/34 | — | C/17 | F/26 | — | CD |
+| A、F、C、D | A/34 | — | — | F/26 | — | FE |
+| A、F、C、D、E | E/12 | — | — | — | — | EB |
 
-          
-          if(dist[i]==-1 || adjMatrix[minInd][i] <dist[i]){
-              dist[i] = adjMatrix[minInd][i];
-              from[i] = minInd;
-          }
-      }
-  }
-  return amg;
+F 加入后，C 的候选值由 46 降到 25。D 加入后，DE 的权为 38，大于 FE 的 26，所以 E 的候选边仍是 FE。最终总代价为 **19 + 25 + 17 + 26 + 12 = 99**。
+
+<details markdown="1">
+<summary>展开 C++ 实现　PrimMST()</summary>
+
+沿用课堂 `AMGraph<T>` 的成员和接口。这里及后面的矩阵代码约定 `adjMatrix[i][j] == 0` 表示无边，带权示例的边权为正数，`dist` 用 −1 代替 ∞。题目若允许零权边，就要另设无边标记。代码默认已包含所需头文件并使用 `using namespace std;`。
+
+```cpp
+AMGraph<T>* PrimMST() {
+    if (directed || numVer == 0) return nullptr;
+
+    // 构造函数把顶点数据复制到新图的顶点表里
+    vector<T> arr(numVer);
+    for (int i = 0; i < numVer; i++) {
+        arr[i] = verList.getEleAtPos(i);
+    }
+    AMGraph<T>* amg = new AMGraph<T>(arr.data(), numVer, false);
+
+    vector<bool> isInU(numVer, false);
+    vector<int> dist(numVer, -1);
+    vector<int> from(numVer, -1);
+
+    isInU[0] = true;
+    for (int i = 1; i < numVer; i++) {
+        if (adjMatrix[0][i] != 0) {
+            dist[i] = adjMatrix[0][i];
+            from[i] = 0;
+        }
+    }
+
+    int numU = 1;
+    while (numU < numVer) {
+        int minInd = -1;
+        for (int i = 0; i < numVer; i++) {
+            if (isInU[i] || dist[i] == -1) continue;
+            if (minInd == -1 || dist[i] < dist[minInd]) {
+                minInd = i;
+            }
+        }
+        if (minInd == -1) {  // 还有顶点，但已经没有边能接进来
+            delete amg;
+            return nullptr;
+        }
+
+        isInU[minInd] = true;
+        numU++;
+        amg->addEdge(verList.getEleAtPos(from[minInd]),
+                     verList.getEleAtPos(minInd), dist[minInd]);
+
+        for (int i = 0; i < numVer; i++) {
+            int w = adjMatrix[minInd][i];
+            if (isInU[i] || w == 0) continue;
+            if (dist[i] == -1 || w < dist[i]) {
+                dist[i] = w;
+                from[i] = minInd;
+            }
+        }
+    }
+    return amg;  // 调用者用完后负责释放
 }
-
 ```
 
+</details>
 
-### 时间复杂度O(n*n)
+**复杂度**　矩阵版每轮扫描一次候选值，再扫描新顶点的一行，共 n−1 轮，时间 **O(n²)**，三个辅助数组占 **O(n)** 空间。适合稠密图。
 
+### 3、克鲁斯卡尔（Kruskal）算法
 
-## kruskal算法
+#### 思路　不断填入边，看连通分量
 
-### 思路: 不断填入边，看连通分量
+1. 令 U = V，已选边集 TE 为空。此时 T 中有 n 个连通分量，即 n 个独立的顶点。
+2. 将 G 的边按**权值从小到大**排序，每次考察一条还没考察过的边 (u, v)。
+3. 若 u、v 位于 **T 的两个不同连通分量**，加入该边并合并这两个分量。若已在同一分量，加入会形成回路，舍去该边。
+4. 选满 n−1 条边时只剩一个连通分量，算法结束。若所有边都考察完仍选不够，原图不连通，得到的是最小生成森林。
 
-- 设T为最小生成树
-- 初始化就让U=V，让最小生成树T的边集先为空（一开始T的连通分量就有n个，即n个独立的顶点）
-- 在E中寻找**最短边**(u,v)，**如果(u,v)位于T两个不同的连通分量，则将这条边加入T的边集**，并把**两个连通分量合并为一个连通分量**。重复操作，直到T**只剩下一个连通分量**
-
-### eg
+#### 例　与 Prim 使用同一张图（第 101–116 页）
 
 <img width="515" height="250" alt="屏幕截图 2026-11-20 180207" src="https://github.com/user-attachments/assets/122a40dd-6e73-455d-afc7-1eaf4cf81471" />
 
-- 合并B,E→并C,D→并A,F→并{A,F},{C,D}→并{A,F,C,D},{B,E}
+| 考察的边 | 操作 | 操作后各连通分量的顶点集 |
+| --- | --- | --- |
+| BE(12) | 并 B、E | {B,E}、{A}、{C}、{D}、{F} |
+| CD(17) | 并 C、D | {B,E}、{C,D}、{A}、{F} |
+| AF(19) | 并 A、F | {B,E}、{C,D}、{A,F} |
+| CF(25) | 并 {A,F} 和 {C,D} | {A,F,C,D}、{B,E} |
+| DF(25) | D、F 已经连通，舍去 | {A,F,C,D}、{B,E} |
+| EF(26) | 合并最后两个分量 | {A,B,C,D,E,F} |
 
-### 代码实现
+总代价仍为 **12 + 17 + 19 + 25 + 26 = 99**。若先考察同权的 DF，再考察 CF，就会选 DF、舍 CF，得到另一棵代价同为 99 的最小生成树。
 
-- 存储边：使用三元数组
-- 合并连通分量：使用一个parent数组，记录哪些顶点属于同一个连通分量
-  - 初始化各个顶点parent[i]=-1
-  - 合并连通分支时，假设是2和1合并到0，则p[2]=1,p[1]=0,p[0]=-1。称此时0为根。
-  - 考察是否在同一个连通分支：找到两个顶点的根是否为同一个顶点
-    
+#### 代码实现　边集数组和并查集
 
-### 复杂度：排序边最快是O(klogk),k为边数。找连通分量
+边集数组的每一项用三元组 `(from, to, weight)` 保存。另用 `parent` 数组记录各顶点在并查集里的双亲。
 
+- 初始化 `parent[i] = -1`，每个顶点各自为根。
+- **查找**时反复令 `v = parent[v]`，直到 `parent[v] == -1`。例如 `parent[2] = 1`、`parent[1] = 0`、`parent[0] = -1`，则 2 的根为 0。
+- **合并**时先找两个根，再让一个根指向另一个根。判断两个顶点是否连通要比较**最终的根**。并查集的双亲关系只记录分组，实际选了哪些边要另存。
 
+```text
+初始化 parent 数组，令 num = 0
+将边集数组按 weight 从小到大排序
+依次考察每条边 (u, v, w)
+    r1 = 找根(u)
+    r2 = 找根(v)
+    若 r1 == r2，跳过这条边
+    将 (u, v, w) 加入 TE
+    parent[r2] = r1
+    num 加 1
+    若 num == n−1，结束
+```
 
+第 115 页按 A 至 F 编号 0 至 5。考察 DF 时，D 的查找链是 3 → 2，F 的查找链是 5 → 0 → 2。直接双亲虽然不同，根却都是 2，所以舍去 DF。
 
-# 二、最短路径算法
-* 非网图中：两顶点边数最少的路径
-* 在网图中，两顶点之间边权重和最小的路径
+**复杂度**　比较排序用 O(e log e)。课件中朴素的 `parent` 查找一次最坏要走 O(n) 层，全部查找最坏 O(en)。若并查集使用按秩合并和路径压缩，连通图上总时间通常记为 **O(e log e)**，主要花在排序上。Kruskal 适合稀疏图。
 
-## 单源点最短路径问题：Dijkstra算法
+## 二、最短路径算法
 
-* **固定顶点v**，给定**带权有向图G**，求**v到G其他顶点的最短路径**
+**最短路径**是在指定两顶点之间，所有路径中**路径长度最小**的路径。非网图比较经过的**边数**，网图比较经过的**各边权值之和**。两点不可达时，距离记为 ∞。
 
-### 算法思路
-- 初始化S={v}（S：存放**已经找到最短路径的顶点**）
-- 从v开始，将除v以外顶点的**值**初始化为**v直接连到它的边的权重**。没有直接连接的记为∞.
-- 设值最小的顶点为k，则S更新为{v,k}，再看v→k→其他顶点的边,如果v→k→j小于v→j，就**更新j的值为v→k→j之和**
-- 再次选择值最小的顶点i,S扩为{v,k,i}，继续更新值
-- 重复这个过程，直到S=V。此时所有顶点对应的值为v到它的最小路径权重和。
+课件第 117–118 页中，从 A 到 E，按边数算直接走 AE 最短。按权值算，AE 为 100，ADE 为 90，ABCE 为 70，**ADCE 为 60**。
 
-### 实现
-- 存储：带权的邻接矩阵
-- 数组dist[i]：表示从v到vi的最短路径长度（思路中每个顶点的值），每次循环会更新
-- path[i]:表示这一次循环更新后vi到v的**最短路径**（可以**只存储连接vi的最后一个顶点**）
-- s[i]：算法思路中的S
+### 1、单源点最短路径问题与 Dijkstra 算法
 
-### 伪代码
-1. 初始化
-   对每个顶点 v：
-       dist[v] = ∞
-       path[v] = -1
-       s[v] = false
-   dist[a] = 0
+**单源点最短路径问题**　给定带权有向图 G = (V, E) 和一个**固定的源点** v ∈ V，求**从 v 到其余各顶点**的最短路径。Dijkstra 算法要求**边权非负**，按最短距离从小到大（允许相等）的次序确定各顶点的最短路径。
 
-2. 重复以下步骤：
-   - 2.1 在所有 s[v] == false 的顶点中，选 dist[v] 最小的一个，记作 k
-       - 如果没有可选顶点，或者 dist[k] == ∞，结束循环
+#### 算法思路与实现
 
-   - 2.2 确定 k 的最短距离
-       - s[k] = true
+用带权邻接矩阵存储图。集合 S 存放**已经确定最短距离**的顶点。
 
-   - 2.3 对每个还没确定的顶点 v：
-       - 如果存在边 k → v：
-           - 新距离 = dist[k] + 边权(k, v)
-           - 如果 新距离 < dist[v]：
-               - dist[v] = 新距离
-               - path[v] = k
+| 数组 | 含义 | 按课件初始化 |
+| --- | --- | --- |
+| `s[i]` | 顶点 i 是否已经加入 S | 只有源点为 true |
+| `dist[i]` | 从源点到 i，**中间顶点只允许取自 S** 时的最短距离 | 源点为 0，其余取源点到 i 的直接边权，无弧为 ∞ |
+| `path[i]` | 对应距离的路径。课件存从源点到 i 的字符串，也可只存 i 的前驱 | 有直接弧则记源点和 i，无弧则记空串。前驱写法对应源点下标和 −1 |
 
-3. 循环结束，dist[v] 就是起点 a 到各顶点 v 的最短距离。
-   如果 dist[v] == ∞，说明从 a 到不了 v。
+每次在 **V − S** 中选 `dist` 最小的顶点 k，确定它的最短距离并把它加入 S。然后逐个检查 k 的出边，看从源点**先到 k，再沿 k → j 走**是否能比原来的方案更短。若更短，就同时更新距离和路径，这一步称为**松弛**。
 
-### 时间复杂度：一个点O(n^2),总共O(n^3)
-   
-## 每一对顶点之间的最短路径：floyd算法
-* 给定带权有向图G，对任意顶点vi,vj，**求vi到vj的最短路径**
-* 一个方法：每次以一个顶点调用dijkstra算法，时间复杂度为O(n^2)
-  
-### 思路：不断加入中继点
-- dist矩阵，记录最短路径。初始化成每两个顶点的距离。每次加入中继点的时候更新一次
-- path矩阵，记录dist矩阵对应位置的路径
-- 对于vi~vj的路径，一开始初始化U为空，加入一个中继点v，然后更新一次dist（**允许走v之后每两个顶点的最小距离**）
-- 结束：把所有的顶点都加入U
-- <img width="496" height="305" alt="屏幕截图 2026-11-24 165011" src="https://github.com/user-attachments/assets/3e32b1c7-ff8e-4fca-b0a8-fbda53326ea5" />
+**为什么选中 k 就能确定？** 从源点出发的任一条通往 k 的路径，都要第一次离开 S。走到第一个集合外顶点 x 时，已经走过的长度至少是 `dist[x]`，又有 `dist[x] ≥ dist[k]`。剩下的边权非负，故整条路径不可能短于当前的 `dist[k]`。
 
-### 代码实现
-- 存储结构：邻接矩阵（直接就可以初始化，但是无边的改成-1，自己到自己的边记为0）
-- 数组dist[n][n]存放每两个顶点的最短路径。每次加入中继点的时候更新一次
-- 数组path[n][n]存放最短路径。有边的初始化为"vivj",无边的为空""。也是加入一次中继点就迭代一次
+#### 伪代码（用前驱存路径）
 
-``` cpp
-void printFloyd(int v1,int v2){
-  int** dist=new int*[numVer]();
-  string* path=new string*[numVer]();
-  bool* isInU=new bool[numVer]();
-  
-  for(int i=0;i<numVer;i++){
-      dist[i]=new int[numVer];
-      path[i]=new string[numVer];
-  }
-  
-  //初始化
-  for(int i=0;i<numVer;i++){
-      for(int j=0;j<numVer;j++){
-          dist[i][j]=-1;
-          path[i][j]="";
-          if(adjMatrix[i][j]!=0){
-              dist[i][j]=adjMatrix[i][j];
-              path[i][j]=to_string(verList.getEleAtPos(i))+" -> "+to_string(verList.getEleAtPos(j));
-          }
-          if(i==j)dis[i][j]=0;
-      }
-   }
-  
-   int numU=0;
-  //迭代
-  while(numU<numVer){
-      for(int i=0;i<numVer;i++){
-          if(isInU[i])continue;
-  
-          isInU[i]=true;
-          numU++;
-  
-          //迭代(i是中继点，j和k是要连的两个点)j->i->k
-          for(int j=0;j<numVer;j++){
-              if(dist[j][i]==-1)continue;
-  
-              for(int k=0;k<numVer;k++){
-                  //如果连不通就不用迭代
-                  if(dist[i][k]==-1)continue;
-                  if(j==k)continue;
-  
-                  int newDist=dist[j][i]+dist[i][k];
-                  if(dist[j][k]==-1||newDist<dist[j][k]){
-                      dist[j][k]=newDist;
-  
-                      string mid=to_string(verList.getEleAtPos(i));
-                      path[j][k]=path[j][i]+path[i][k].substr(mid.size());
-                  }
-              }
-          }
-      }
-          
-  }
-  
-  //打印
-  if(dist[v1][v2]==-1)cout<<"Unreachable"<<endl;
-  else cout<<path[v1][v2]<<" , cost = "<<dist[v1][v2]<<endl;
-  
-  for(int i=0;i<numVer;i++){
-      delete[] dist[i];
-      delete[] path[i];
-  }
-  delete[] isInU;
-  
-  
+下面从空集 S 开始，第一次选中源点 a 并更新它的邻接点后，就得到课件的初始状态。
+
+```text
+对每个顶点 i
+    dist[i] = ∞，path[i] = -1，s[i] = false
+dist[a] = 0
+
+重复至多 n 次
+    在 s[i] 为 false 的顶点中选 dist[i] 最小的一个，记作 k
+    若没有可选顶点或 dist[k] 为 ∞，结束循环
+    s[k] = true
+    对每个尚未确定且存在弧 k → j 的顶点 j
+        新距离 = dist[k] + w(k, j)
+        若 新距离 < dist[j]
+            dist[j] = 新距离
+            path[j] = k
+```
+
+循环结束后，`dist[j] = ∞` 表示源点到不了 j。若可达，从 j 沿 `path` 倒推到源点，再逆序输出，即为**从源点到 j** 的路径。
+
+#### 例　从 A 出发（第 121–125 页）
+
+弧为 AB(10)、AD(30)、AE(100)、BC(50)、DC(20)、DE(60)、CE(10)。表中每一行是该轮确定一个顶点并完成松弛后的结果。
+
+| S | 到 B | 到 C | 到 D | 到 E | 本轮更新 |
+| --- | --- | --- | --- | --- | --- |
+| {A} | 10 | ∞ | 30 | 100 | 先看 A 的直接出边 |
+| {A,B} | 10 | 60 | 30 | 100 | 经 B 到 C，10 + 50 = 60 |
+| {A,B,D} | 10 | 50 | 30 | 90 | 经 D 到 C、E，分别为 30 + 20、30 + 60 |
+| {A,B,D,C} | 10 | 50 | 30 | 60 | 经 C 到 E，50 + 10 = 60 |
+| {A,B,D,C,E} | 10 | 50 | 30 | 60 | 全部确定 |
+
+E 的前驱最终为 C，C 的前驱为 D，D 的前驱为 A。倒推得到 E ← C ← D ← A，正向输出 **A → D → C → E**，长度为 **60**。
+
+**复杂度**　矩阵版每轮选最小值和松弛各用 O(n)，求一个源点到其余所有顶点共 **O(n²)**。用前驱记录路径时，辅助空间 O(n)。轮流以每个顶点为源点调用 n 次，总时间为 **O(n³)**。
+
+| 同样在选最小值 | Prim | Dijkstra |
+| --- | --- | --- |
+| `dist[j]` 比较什么 | 从已选集合连到 j 的**一条边** | 从源点到 j 的**整条路径** |
+| 新加入 k 后，拿什么与旧值比较 | `w(k, j)` | `dist[k] + w(k, j)` |
+| 例　旧值 9，新边权 4 | 更新为 4 | 若到 k 已花 7，则 7 + 4 = 11，保留 9 |
+
+### 2、每一对顶点之间的最短路径与 Floyd 算法
+
+**每一对顶点之间的最短路径问题**　给定带权有向图 G = (V, E)，对**任意一对不同顶点** i、j，求从 i 到 j 的最短路径。有向图中 i 到 j 和 j 到 i 要分别求。
+
+#### 思路　不断加入中继点
+
+把可以作为中间顶点的集合记为 U。**每一轮只放宽对中间顶点的限制，起点和终点始终可以取任意顶点。**
+
+1. 初始 U 为空。`dist[i][i] = 0`，不同顶点间有直接弧就填弧权，否则填 ∞。`path[i][j]` 记对应路径，有直接弧时填两端点，无路时填空串。
+2. 依次允许顶点 0、1、…、n−1 作中继点。新允许 k 时，比较原来的 i → j 和经过 k 的 i → k → j。若后者更短，同时更新 `dist` 和 `path`，拼接时只写一次 k。
+3. 当全部顶点都允许作为中继点时，得到所有点对的最短距离和相应路径。
+
+记 D(k, i, j) 为只允许编号 **0 到 k** 的顶点作为中继点时，i 到 j 的最短距离。用 D(−1, i, j) 表示初始矩阵的对应元素。第 k 轮的递推式为
+
+**D(k, i, j) = min{D(k−1, i, j), D(k−1, i, k) + D(k−1, k, j)}**。
+
+前一项表示不经过 k，后一项把经过 k 的路径拆成两段，两段内部都只需用前一轮允许的顶点。因此三重循环把**中继点 k 放在最外层**，内层枚举所有起点 i 和终点 j。
+
+<img width="496" height="305" alt="屏幕截图 2026-11-24 165011" src="https://github.com/user-attachments/assets/3e32b1c7-ff8e-4fca-b0a8-fbda53326ea5" />
+
+#### 例　dist 和 path 一起更新（第 130–134 页）
+
+每一行按 a、b、c 的顺序列出到三个终点的距离。
+
+| 允许的中继点 | 从 a 出发 | 从 b 出发 | 从 c 出发 | 本轮改变的路径 |
+| --- | --- | --- | --- | --- |
+| 空集 | 0，4，11 | 6，0，2 | 3，∞，0 | 初始只有直接弧 |
+| {a} | 0，4，11 | 6，0，2 | 3，7，0 | c → a → b，3 + 4 = 7 |
+| {a,b} | 0，4，6 | 6，0，2 | 3，7，0 | a → b → c，4 + 2 = 6 |
+| {a,b,c} | 0，4，6 | 5，0，2 | 3，7，0 | b → c → a，2 + 3 = 5 |
+
+例如第二轮，原来的 `path[a][c]` 为 `ac`。由于 4 + 2 < 11，把 `ab` 和 `bc` 拼成 `abc`，同时把 `dist[a][c]` 改成 6。
+
+<details markdown="1">
+<summary>展开 C++ 实现　printFloyd(v1, v2)</summary>
+
+v1、v2 是顶点下标。这里沿用原来用字符串保存整条路径的写法，用 `<sstream>` 把顶点数据转为字符串。示例矩阵用 0 表示无边，边权为正数，距离数组中的 −1 表示不可达。
+
+```cpp
+void printFloyd(int v1, int v2) {
+    vector<vector<long long>> dist(numVer, vector<long long>(numVer, -1));
+    vector<vector<string>> path(numVer, vector<string>(numVer));
+    vector<string> name(numVer);
+    for (int i = 0; i < numVer; i++) {
+        ostringstream out;
+        out << verList.getEleAtPos(i);
+        name[i] = out.str();
+    }
+
+    for (int i = 0; i < numVer; i++) {
+        for (int j = 0; j < numVer; j++) {
+            if (i == j) {
+                dist[i][j] = 0;
+                path[i][j] = name[i];
+            } else if (adjMatrix[i][j] != 0) {
+                dist[i][j] = adjMatrix[i][j];
+                path[i][j] = name[i] + " -> " + name[j];
+            }
+        }
+    }
+
+    for (int k = 0; k < numVer; k++) {
+        for (int i = 0; i < numVer; i++) {
+            if (dist[i][k] == -1) continue;
+            for (int j = 0; j < numVer; j++) {
+                if (dist[k][j] == -1) continue;
+                long long newDist = dist[i][k] + dist[k][j];
+                if (dist[i][j] == -1 || newDist < dist[i][j]) {
+                    dist[i][j] = newDist;
+                    // 第二段去掉开头重复的中继点名，保留后面的箭头
+                    path[i][j] = path[i][k] + path[k][j].substr(name[k].size());
+                }
+            }
+        }
+    }
+
+    if (dist[v1][v2] == -1) {
+        cout << "Unreachable" << endl;
+    } else {
+        cout << path[v1][v2] << " , cost = " << dist[v1][v2] << endl;
+    }
 }
 ```
 
+</details>
 
-# 有向无环图及其应用
+**复杂度**　Floyd 的三重循环共 O(n³) 次距离比较。用距离矩阵和前驱或下一跳矩阵，时间 **O(n³)**、空间 **O(n²)**。上面用完整字符串记录路径，拼接和保存字符串还要额外花时间和空间。
 
-* 任一个有向图，把一个强连通分量看为一个点，则新的图为无环图
+**边权条件**　一般的 Floyd 算法允许负权边。要使所有可达点对都有有限的最短距离，图中不能有负权回路。若有负权边，应使用与合法距离区分开的无穷大标记。
 
-## AOV网和拓扑排序
-- <img width="489" height="228" alt="屏幕截图 2026-11-24 165349" src="https://github.com/user-attachments/assets/31cb6b6f-efc8-4872-9b64-91dc1d10867e" />
+## 三、有向无环图及其应用
 
-- <img width="498" height="305" alt="屏幕截图 2026-11-24 165617" src="https://github.com/user-attachments/assets/fa0bf2ab-11fa-4c10-b0ad-eb3737f32475" />
+**有向无环图（DAG）**是**不含有向回路**的有向图。把任一有向图的**每个强连通分量各缩成一个顶点**，只保留不同分量之间的弧，得到的图一定是 DAG。若分量之间还能构成环，环上的分量就互相可达，本来就应属于同一个强连通分量。
 
-### 拓扑排序：对有向图排序（不唯一）
-- 拓扑序列：若vi→vj有一条路径，且在顶点序列里面，vi的下标在vj的下标之前，则vi排在vj前
-- 拓扑排序：对有向图构造拓扑序列的过程
+### 1、AOV 网和拓扑排序
+
+**AOV 网（顶点表示活动的网）**　在一个表示工程的**有向图**中，若用**顶点表示活动**，用**弧表示活动之间的优先关系**，则称这样的有向图为 AOV 网。
+
+弧 ⟨u, v⟩ 表示 u 是 v 的直接前驱，v 是 u 的直接后继，活动 u 必须在 v 开始之前完成。若 u 到 v 有路径，则 u 是 v 的前驱，v 是 u 的后继。一个可行的 AOV 网**不能有回路**，否则活动将间接地以自己完成为开始条件。
+
+<img width="489" height="228" alt="屏幕截图 2026-11-24 165349" src="https://github.com/user-attachments/assets/31cb6b6f-efc8-4872-9b64-91dc1d10867e" />
+
+#### 拓扑序列和拓扑排序（第 139–143 页）
+
+**拓扑序列**　设 G = (V, E) 是具有 n 个顶点的有向图。V 中**全部 n 个顶点的一个线性排列**称为 G 的拓扑序列，当且仅当对**任意**两个顶点 u、v，若从 u 到 v 有一条经过至少一条弧的有向路径，则在该排列中 **u 一定排在 v 之前**。
+
+**拓扑排序**是对一个有向图**构造拓扑序列的过程**。有向图存在拓扑序列**当且仅当它是有向无环图**。检查一个排列时，先确认每个顶点恰好出现一次，再看每条弧是否都从前指向后。沿路径逐条应用这个条件，就能保证整条路径上的先后关系。
+
+课件的选课例子中，每门课是一个顶点，从先修课向后续课画弧。
+
+| 课程 | 编号 | 必须先修完的课程 |
+| --- | --- | --- |
+| 高等数学 | C₁ | 无 |
+| 计算机导论 | C₂ | 无 |
+| 离散数学 | C₃ | C₁ |
+| 程序设计 | C₄ | C₁、C₂ |
+| 数据结构 | C₅ | C₃、C₄ |
+| 计算机原理 | C₆ | C₂、C₄ |
+| 数据库原理 | C₇ | C₄、C₅、C₆ |
+
+序列 C₁、C₂、C₃、C₄、C₅、C₆、C₇ 合法。交换相互没有先后约束的 C₅、C₆ 仍然合法，所以拓扑序列**可能不唯一**。
+
+<img width="498" height="305" alt="屏幕截图 2026-11-24 165617" src="https://github.com/user-attachments/assets/fa0bf2ab-11fa-4c10-b0ad-eb3737f32475" />
 
 #### 实现思路
-- 找没有前驱的顶点v。输出。
-- 删去v和v连出去的边，对于剩下的图，继续找没有前驱的点，进行同样操作。
-- 直到输出完所有的顶点
-- **若拓扑序列无法进行，则说明有回路**
 
-#### 代码实现
-- 存储结构：邻接表。存储顶点，顶点入度，链表储存顶点的所有后继
-  - 也可以邻接矩阵。另外开一个数组存储每个顶点的入度
-- 开一个队列存储已经排序的顶点，每次找到一个顶点就入队，对应连出去的顶点入度-1
+1. 统计各顶点入度，把**当前入度为 0** 的顶点全部放入栈或队列。
+2. 取出一个顶点 u，输出它，已输出顶点数加 1。
+3. 删去 u 和所有**以 u 为弧尾**的弧。实现时只需把 u 的每个直接后继的入度减 1，并把**刚减到 0** 的顶点加入栈或队列。
+4. 重复到栈或队列为空。若输出了 n 个顶点，排序成功。若**还有顶点未输出且再也找不到入度为 0 的顶点**，图中存在有向回路。
 
-``` cpp
-void printToPo(){
-  if(!directed){
-      cout<<"Directed graphs only"<<endl;
-      return;
-  }
+为什么最后一种情况必有环？从任意剩余顶点开始，总能往回找一个尚未删除的前驱。顶点数有限，反复找前驱必然遇到重复顶点，从而得到有向回路。
 
-  int inDeg[numVer];//每个顶点的入度，不断删除边就是减小入度
-  //初始化
-  for(int i=0;i<numVer;j++){
-      inDeg[i]=0;
-      for(int i=0;j<numVer;j++){
-          if(adjMatrix[j][i]!=0)inDeg[i]++;
-      }
-  }
+#### 例　用栈做拓扑排序（第 145–152 页）
 
-  LinkQueue<int> q;//排序的队列
-  int numQ=0;//队列里的顶点数
+按 A、B、C、D、E、F 的顺序，初始入度为 **3、0、1、3、0、2**。出边表为 B → {A,D}，C → {A,D}，D → {A,F}，E → {C,D,F}。A、F 没有出边。
 
-  bool changed=true;//用change而不是<numVer是因为有可能有回路，有回路就不会让所有顶点入队
-  bool* isInQ=new bool[numVer]();
+| 本轮输出 | 入度更新 | 更新后的栈（左边是栈底） |
+| --- | --- | --- |
+| 初始化 | B、E 入度为 0，依次压栈 | B，E |
+| E | C 降为 0，D 降为 2，F 降为 1 | B，C |
+| C | A 降为 2，D 降为 1 | B |
+| B | A 降为 1，D 降为 0 | D |
+| D | A、F 依次降为 0，先压 A 再压 F | A，F |
+| F | 无出边 | A |
+| A | 无出边 | 空 |
 
-  while(changed){
-      changed=false;
-      //选取入度为0的点，入队然后删除它连的边
-      for(int i=0;i<numVer;i++){
-          if(isInQ[i])continue;
-          if(inDeg[i]!=0)continue;
+栈得到 **E → C → B → D → F → A**。若同样按字母顺序入队，使用队列会得到 **B → E → C → D → A → F**。两者都满足弧的先后约束。
 
-          q.enQueue(i);
-          numQ++;
-          changed=true;
-          isInQ[i]=true;
+<details markdown="1">
+<summary>展开 C++ 实现　邻接矩阵和 LinkQueue 版 printToPo()</summary>
 
-          for(int j=0;j<numVer;j++){
-              if(isInQ[j])continue;
-              if(adjMatrix[i][j]!=0)inDeg[j]--;
-          }
-      }
-  }
+课件用邻接表，在顶点表结点中加一个入度域 `in`。这里沿用自己的邻接矩阵，另开 `inDeg`。队列里放的是**当前可以输出、尚未处理的顶点**，`order` 保存已经排好的顶点。若图有环，只输出判环结果。
 
-  if(numVer!=numQ){
-      cout<<"loop"<<endl;
-      return;
-  }
+```cpp
+void printToPo() {
+    if (!directed) {
+        cout << "Directed graphs only" << endl;
+        return;
+    }
 
-  cout<<"ToPo order:";
-  while(!q.isEmpty()){
-      int imp=q.deQueue;
-      cout<<verList.getEleAtPos(tmp)<<" ";
-  }
-  cout<<endl;
+    vector<int> inDeg(numVer, 0);
+    for (int i = 0; i < numVer; i++) {
+        for (int j = 0; j < numVer; j++) {
+            if (adjMatrix[i][j] != 0) inDeg[j]++;
+        }
+    }
 
-  delete[] isInQ;
+    LinkQueue<int> q;
+    for (int i = 0; i < numVer; i++) {
+        if (inDeg[i] == 0) q.enQueue(i);
+    }
 
+    vector<int> order(numVer);
+    int count = 0;
+    while (!q.isEmpty()) {
+        int v = q.deQueue();
+        order[count] = v;
+        count++;
+        for (int j = 0; j < numVer; j++) {
+            if (adjMatrix[v][j] == 0) continue;
+            inDeg[j]--;
+            if (inDeg[j] == 0) q.enQueue(j);
+        }
+    }
+
+    if (count < numVer) {
+        cout << "loop" << endl;
+        return;
+    }
+    cout << "ToPo order: ";
+    for (int i = 0; i < numVer; i++) {
+        cout << verList.getEleAtPos(order[i]) << " ";
+    }
+    cout << endl;
 }
 ```
-  
-## AOE网和关键路径（有权值）
-- <img width="500" height="275" alt="屏幕截图 2026-11-24 170951" src="https://github.com/user-attachments/assets/28e7ae6a-ce30-4481-a1cd-57b356a8f6ae" />
 
-- <img width="505" height="247" alt="屏幕截图 2026-11-24 171137" src="https://github.com/user-attachments/assets/d135e7e9-d626-4949-8d59-7c8bcf57bf04" />
+</details>
 
-- 每条线可以同时开工，要求每个活动vi都要经过，所以最小的工期反而是最长的路径
-  - 如下面的最短工期就是10
-  - <img width="218" height="117" alt="屏幕截图 2026-11-24 172800" src="https://github.com/user-attachments/assets/745f8f25-018a-4911-bfb8-5b441eaa02c0" />
+**复杂度**　用邻接表时，每个顶点至多进出栈（队列）一次，每条弧至多删除一次，时间 **O(n + e)**。用邻接矩阵时，统计入度和扫描各行共 **O(n²)**。两种写法的辅助空间均为 O(n)。
 
+### 2、AOE 网和关键路径
 
-### 关键路径
-- <img width="496" height="209" alt="屏幕截图 2026-11-24 173500" src="https://github.com/user-attachments/assets/1154bc6a-6764-451e-9c0e-d982aa62e966" />
+#### AOE 网的定义与性质（第 153–156 页）
 
-- 找关键活动
-  - 事件的最早，最迟发生时间ve[k]，vl[k]
-  - 活动的最早，最晚开始时间e[i],l[i]
-  - eg，对于下面的例子，已知工程最快10天完工。如果恰在10天结束，则四个值为以下：
-    - <img width="218" height="117" alt="屏幕截图 2026-11-24 172800" src="https://github.com/user-attachments/assets/ecc4db8a-c8cd-4e72-8a67-f83c9b1ce0d8" />
+**AOE 网（边表示活动的网）**　在一个表示工程的**带权有向图**中，用**顶点表示事件**，用**有向边表示活动**，用**边上的权值表示活动的持续时间**，称这样的有向图为 AOE 网。可行的工程网络是有向无环图。
 
-    - <img width="1424" height="1050" alt="00931745d13e892cabcd0fa43c34d249" src="https://github.com/user-attachments/assets/c0b5efdb-dd34-404d-8abc-62036267b240" />
+- 没有入边的顶点称为**始点（源点）**，表示整个工程开始。
+- 没有出边的顶点称为**终点（汇点）**，表示整个工程结束。
+- **事件**表示某个阶段的完成或开始这一时刻。只有**所有进入该顶点的活动都结束**，该事件才能发生。只有**该事件发生后**，从这个顶点出发的各活动才能开始。
 
+<img width="500" height="275" alt="屏幕截图 2026-11-24 170951" src="https://github.com/user-attachments/assets/28e7ae6a-ce30-4481-a1cd-57b356a8f6ae" />
+
+如第 154 页，事件 v₄ 要等活动 a₃ 和 a₄ **都结束**才发生。此后 a₆ 和 a₇ 可以同时开始。
+
+<img width="505" height="247" alt="屏幕截图 2026-11-24 171137" src="https://github.com/user-attachments/assets/d135e7e9-d626-4949-8d59-7c8bcf57bf04" />
+
+| 比较项 | AOV 网 | AOE 网 |
+| --- | --- | --- |
+| 顶点 | 活动 | 事件 |
+| 有向边 | 活动之间的优先关系 | 活动 |
+| 边上的权 | 表达先后关系时无需工期权值 | 活动的持续时间 |
+| 要解决的问题 | 活动能按什么顺序进行，是否有循环依赖 | 工程至少需要多久，哪些活动影响工期 |
+
+#### 关键路径、关键活动与最短工期
+
+**关键路径**是在 AOE 网中**从始点到终点**具有**最大路径长度**的路径。这里的路径长度是该路径上**所有活动持续时间之和**。关键路径可能不止一条。
+
+**关键活动**是位于关键路径上的活动。以最短工期为完工期限时，它的**时间余量为 0**，一旦延误就会推迟整个工程的完成时间。
+
+**为什么最短工期反而等于最长路径长度？** 每条路径上的活动都必须依次完成，所以工期至少是每条路径的长度。没有相互制约的活动可以并行，若资源充足，每个活动一具备条件就开始，汇点会在最长的那条路径完成时发生。这就达到了工期的下界。
+
+<img width="496" height="209" alt="屏幕截图 2026-11-24 173500" src="https://github.com/user-attachments/assets/1154bc6a-6764-451e-9c0e-d982aa62e966" />
+
+#### 四个时间量和时间余量（第 157–162 页）
+
+以下按课件中的单源点、单汇点工程计算。设始点为 s，终点为 t。顶点 vₖ 表示事件，活动 aᵢ 由弧 ⟨vₖ, vⱼ⟩ 表示，持续时间为 w(k, j)。**顶点用 ve、vl，边用 e、l。**
+
+| 量 | 定义 | 计算方法 |
+| --- | --- | --- |
+| `ve[k]` | 事件 vₖ 的**最早发生时间**，即从始点到 vₖ 的最大路径长度 | 正拓扑序，`ve[s] = 0`。其余点对所有入弧 j → k 取 `max{ve[j] + w(j, k)}` |
+| `vl[k]` | **在不推迟整个工期的前提下**，事件 vₖ 允许的**最迟发生时间** | 逆拓扑序，`vl[t] = ve[t]`。其余点对所有出弧 k → j 取 `min{vl[j] − w(k, j)}` |
+| `e[i]` | 活动 aᵢ 的**最早开始时间**，即弧尾事件的最早发生时间 | `e[i] = ve[k]` |
+| `l[i]` | 在不推迟工期的前提下，活动 aᵢ 的**最晚开始时间** | `l[i] = vl[j] − w(k, j)`，从弧头的最迟时刻倒扣工时 |
+| `l[i] − e[i]` | 活动 aᵢ 的**时间余量**，即在不推迟工期的前提下，活动从最早开始时间起最多可推迟开工的时间 | **余量为 0 ⇔ 活动是关键活动** |
+
+- **正推取最大**。多个前置活动都做完才能往下走，必须等最晚完成的那一个。终点的 `ve[t]` 就是最短工期。
+- **逆推取最小**。每个后继都给当前事件一个最晚期限，要同时满足这些限制，就得选最早的那个期限。
+- **按边算余量**。找出所有 `e[i] = l[i]` 的弧，沿弧的方向从始点连到终点，列出所有关键路径。
+
+采用邻接表时，拓扑排序、正推、逆推和逐边判定关键活动合计用 **O(n + e)** 时间。若题目还要求列出所有关键路径，枚举时间还取决于路径的条数和长度。
+
+#### 例 1　最短工期为 10 天（第 155 页）
+
+<img width="218" height="117" alt="屏幕截图 2026-11-24 172800" src="https://github.com/user-attachments/assets/745f8f25-018a-4911-bfb8-5b441eaa02c0" />
+
+上支 v₀ → v₁ → v₃ 需要 5 + 3 = 8 天，下支 v₀ → v₂ → v₃ 需要 6 + 4 = 10 天。两支可以并行，结束事件必须等两支都完成，所以最短工期为 **max{8, 10} = 10 天**。
+
+| 事件 | v₀ | v₁ | v₂ | v₃ |
+| --- | --- | --- | --- | --- |
+| ve | 0 | 5 | 6 | 10 |
+| vl | 0 | 7 | 6 | 10 |
+
+例如 `vl[1] = 10 − 3 = 7`，`vl[2] = 10 − 4 = 6`，于是 `vl[0] = min{7 − 5, 6 − 6} = 0`。
+
+| 活动 | 弧 | 工时 | e | l | 余量 |
+| --- | --- | --- | --- | --- | --- |
+| a₀ | v₀ → v₁ | 5 | 0 | 2 | 2 |
+| **a₁** | v₀ → v₂ | 6 | 0 | 0 | **0** |
+| a₂ | v₁ → v₃ | 3 | 5 | 7 | 2 |
+| **a₃** | v₂ → v₃ | 4 | 6 | 6 | **0** |
+
+所以关键活动为 a₁、a₃，关键路径为 **v₀ → v₂ → v₃**。上支的两个活动共用 2 天余量，若 a₀ 已经推迟 2 天，a₂ 就要在第 7 天准时开始。
+
+<details markdown="1">
+<summary>展开这道题的原图和手算过程</summary>
+
+<img width="218" height="117" alt="屏幕截图 2026-11-24 172800" src="https://github.com/user-attachments/assets/ecc4db8a-c8cd-4e72-8a67-f83c9b1ce0d8" />
+
+<img width="1424" height="1050" alt="00931745d13e892cabcd0fa43c34d249" src="https://github.com/user-attachments/assets/c0b5efdb-dd34-404d-8abc-62036267b240" />
+
+</details>
+
+#### 例 2　两条关键路径（第 159–164 页）
+
+先按拓扑序求 ve，再逆推 vl。v₄ 的两条入弧分别从 v₁、v₂ 来，两条出弧分别到 v₆、v₇。
+
+- `ve[4] = max{6 + 1, 4 + 1} = 7`。
+- `ve[8] = max{16 + 2, 14 + 4} = 18`，所以 `vl[8] = 18`。
+- `vl[4] = min{16 − 9, 14 − 7} = 7`。
+
+| 事件 | v₀ | v₁ | v₂ | v₃ | v₄ | v₅ | v₆ | v₇ | v₈ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ve | 0 | 6 | 4 | 5 | 7 | 7 | 16 | 14 | 18 |
+| vl | 0 | 6 | 6 | 8 | 7 | 10 | 16 | 14 | 18 |
+
+再按弧计算。以 a₈ 为例，`e[8] = ve[5] = 7`，`l[8] = vl[7] − 4 = 10`，余量为 3。
+
+| 活动 | 弧 | 工时 | e | l | 余量 |
+| --- | --- | --- | --- | --- | --- |
+| **a₀** | v₀ → v₁ | 6 | 0 | 0 | **0** |
+| a₁ | v₀ → v₂ | 4 | 0 | 2 | 2 |
+| a₂ | v₀ → v₃ | 5 | 0 | 3 | 3 |
+| **a₃** | v₁ → v₄ | 1 | 6 | 6 | **0** |
+| a₄ | v₂ → v₄ | 1 | 4 | 6 | 2 |
+| a₅ | v₃ → v₅ | 2 | 5 | 8 | 3 |
+| **a₆** | v₄ → v₆ | 9 | 7 | 7 | **0** |
+| **a₇** | v₄ → v₇ | 7 | 7 | 7 | **0** |
+| a₈ | v₅ → v₇ | 4 | 7 | 10 | 3 |
+| **a₉** | v₆ → v₈ | 2 | 16 | 16 | **0** |
+| **a₁₀** | v₇ → v₈ | 4 | 14 | 14 | **0** |
+
+**最短工期为 18 个时间单位。** 关键活动有 a₀、a₃、a₆、a₇、a₉、a₁₀。沿这些弧从始点走到终点，得到两条关键路径。
+
+1. **v₀ → v₁ → v₄ → v₆ → v₈**，长度为 6 + 1 + 9 + 2 = 18。
+2. **v₀ → v₁ → v₄ → v₇ → v₈**，长度为 6 + 1 + 7 + 4 = 18。
+
+若只把 a₆ 缩短 1 个时间单位，第二条路径仍要 18，工期仍是 18。若把两条路径共有的 a₀ 缩短 1 个时间单位，两条都降到 17，其他路径都更短，工期就降到 17。要缩短工期，必须让**每一条原关键路径**都缩短，再重新计算最长路径。
