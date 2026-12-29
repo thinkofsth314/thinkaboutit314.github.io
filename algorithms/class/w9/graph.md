@@ -4,6 +4,8 @@
 
 [基本术语](#一图的逻辑结构) · [路径与回路](#3路径回路和子图) · [连通性](#4连通图与强连通图) · [生成树](#5生成树和生成森林) · [DFS 与 BFS](#二图的遍历) · [存储结构](#三图的存储结构及实现)
 
+**课堂代码**　[邻接矩阵 AMGraph](#class-matrix) · [邻接表 LGraph](#class-list) · [手算顺序与复杂度](#class-cost)
+
 ## 一、图的逻辑结构
 
 ### 1、图、顶点和边
@@ -169,6 +171,11 @@ BFS(v)
 
 ### 4、遍历整张图与求连通分量
 
+老师把一次完整遍历拆成两层。`printDFS()` 和 `printBFS()` 只初始化一次 `visited`，再依次找未访问的起点。每次调用辅助函数都共用这个数组，直到所有顶点都访问完。换起点时如果把数组清空，就会重复访问。
+
+<details markdown="1">
+<summary>课件对照 · 遍历整张图的外层循环</summary>
+
 ```cpp
 // 完整遍历开始前，统一将 visited 置为 false
 for (int i = 0; i < vertexNum; i++) {
@@ -178,11 +185,15 @@ for (int i = 0; i < vertexNum; i++) {
 }
 ```
 
+</details>
+
 无向图中，外层每启动一次搜索，恰好得到一个连通分量。保留每次**首次发现新顶点**所走的边，就得到这个分量的一棵生成树。有向图中一次搜索得到的是从起点可达的顶点，求强连通分量还要考虑反向可达性。
 
 ## 三、图的存储结构及实现
 
 图中顶点的关系是多对多的。只靠顶点在存储空间中的先后位置，无法表示任意两个顶点之间的关系。所以要分别考虑**顶点信息怎么存**和**边怎么存**。
+
+**怎么读下面的代码**　每节先放课堂版，再放课件对照版。课堂版保留老师的 `VecList` 和 `LinkQueue` 接口，接在对应源文件的这两个类之后使用。默认顶点名互异，边的两端已经建好。下面只列构造、析构、加边和遍历，第二个构造函数复用第一个的初始化，并补上了下标检查和 `visited` 的释放。
 
 ### 1、邻接矩阵（数组表示法）
 
@@ -209,10 +220,135 @@ for (int i = 0; i < vertexNum; i++) {
 
 例如 v₀ 的出边为 v₀ → v₁ 和 v₀ → v₂，入边为 v₃ → v₀。所以出度为 2、入度为 1。行里的 2 和 5 是两条边的权值。
 
-<details markdown="1">
-<summary>展开 C++ 实现　邻接矩阵构造无向图、DFS 和 BFS（第 59–63 页）</summary>
+<a name="class-matrix"></a>
 
-以下两个实现均假定已包含 `<iostream>` 和 `<queue>`，使用 `using namespace std;`。输入合法，顶点数不超过 100，顶点下标从 0 开始。连续做两次完整遍历时，要在两次之间清空 `visited`。
+**课堂版 · 邻接矩阵**　`AMGraph<char> g(arr, n, true)` 建有向图，省略最后一个参数就建无向图。`arr` 里存的是顶点名，`g.addEdge('A', 'C')` 先用 `locateEle` 把顶点名换成下标。无向边要写两个对称位置，`numEdge` 只加 1。
+
+<details markdown="1">
+<summary>课堂 C++ · AMGraph 两种构造、addEdge、DFS 和 BFS</summary>
+
+对应 `AMGraph_DSA_261112_1630.cpp`。传 `Edge<T>** eArr` 时，`eArr[i]` 是第 i 条边的指针。矩阵先全部置 0，再逐条调用 `addEdge`。DFS 递归扫描行，BFS 队列里存下标，入队时就标记。
+
+```cpp
+template <class T>
+struct Edge {
+    T start;
+    T end;
+};
+
+template <class T>
+class AMGraph {
+private:
+    int numVer, numEdge;
+    VecList<T> verList;
+    int** adjMatrix;
+    bool directed;
+
+    void printBFShelp(int vInd, bool* visited) {
+        LinkQueue<int> q;
+        q.enQueue(vInd);
+        visited[vInd] = true;
+        cout << verList.getEleAtPos(vInd) << " ";
+        while (!q.isEmpty()) {
+            int ind = q.deQueue();
+            for (int j = 0; j < numVer; j++) {
+                if (adjMatrix[ind][j] == 0) continue;
+                if (visited[j]) continue;
+                q.enQueue(j);
+                visited[j] = true;
+                cout << verList.getEleAtPos(j) << " ";
+            }
+        }
+    }
+
+    void printDFShelp(int vInd, bool* visited) {
+        visited[vInd] = true;
+        cout << verList.getEleAtPos(vInd) << " ";
+        for (int j = 0; j < numVer; j++) {
+            if (adjMatrix[vInd][j] == 0) continue;
+            if (visited[j]) continue;
+            printDFShelp(j, visited);
+        }
+    }
+
+public:
+    AMGraph(T* arr, int n, bool dir = false) {
+        numVer = n;
+        numEdge = 0;
+        directed = dir;
+        for (int i = 0; i < n; i++) {
+            verList.insertLast(arr[i]);
+        }
+        adjMatrix = new int*[n];
+        for (int i = 0; i < n; i++) {
+            adjMatrix[i] = new int[n];
+            for (int j = 0; j < n; j++) {
+                adjMatrix[i][j] = 0;
+            }
+        }
+    }
+
+    AMGraph(T* arr, int n, Edge<T>** eArr, int e, bool dir = false)
+        : AMGraph(arr, n, dir) {
+        for (int i = 0; i < e; i++) {
+            addEdge(eArr[i]->start, eArr[i]->end);
+        }
+    }
+
+    ~AMGraph() {
+        for (int i = 0; i < numVer; i++) {
+            delete[] adjMatrix[i];
+        }
+        delete[] adjMatrix;
+    }
+
+    void addEdge(Edge<T> e) {
+        addEdge(e.start, e.end);
+    }
+
+    void addEdge(T st, T en) {
+        int sInd = verList.locateEle(st);
+        int eInd = verList.locateEle(en);
+        if (sInd == -1 || eInd == -1) return;
+        if (adjMatrix[sInd][eInd] != 0) return;
+        adjMatrix[sInd][eInd] = 1;
+        numEdge++;
+        if (directed) return;
+        adjMatrix[eInd][sInd] = 1;
+    }
+
+    void printBFS() {
+        bool* visited = new bool[numVer];
+        for (int i = 0; i < numVer; i++) {
+            visited[i] = false;
+        }
+        for (int i = 0; i < numVer; i++) {
+            if (!visited[i]) printBFShelp(i, visited);
+        }
+        delete[] visited;
+        cout << endl;
+    }
+
+    void printDFS() {
+        bool* visited = new bool[numVer];
+        for (int i = 0; i < numVer; i++) {
+            visited[i] = false;
+        }
+        for (int i = 0; i < numVer; i++) {
+            if (!visited[i]) printDFShelp(i, visited);
+        }
+        delete[] visited;
+        cout << endl;
+    }
+};
+```
+
+</details>
+
+<details markdown="1">
+<summary>课件对照 C++ · 邻接矩阵构造无向图、DFS 和 BFS（第 59–63 页）</summary>
+
+两个课件对照版均假定已包含 `<iostream>` 和 `<queue>`，使用 `using namespace std;`。输入合法，顶点数不超过 100，顶点下标从 0 开始。连续做两次完整遍历时，要在两次之间清空 `visited`。
 
 ```cpp
 template <class T>
@@ -301,8 +437,163 @@ struct MGraph {
 
 **头插法建表**时，先存入所有顶点，并把各 `firstedge` 置空。每读入一条弧 ⟨i, j⟩，新建邻接点为 j 的结点 s，先让 s 指向原表头，再让 i 的头指针指向 s。若依次输入 0 → 1、0 → 2，最终 0 的表中先是 2、再是 1。手算 DFS、BFS 时要按**建好后的链表顺序**访问。
 
+<a name="class-list"></a>
+
+**课堂版 · 同时保存出邻点和入邻点**　`verList` 存顶点指针，每个顶点的 `outs` 和 `ins` 各指向一个顺序表。插入弧 u → v 时，在 u 的 `outs` 末尾加 v，在 v 的 `ins` 末尾加 u。遍历有向图时只沿 `outs` 走。
+
+| 依次加入 0 → 1、0 → 2 | 顶点 0 的邻接点顺序 | 从 0 开始的 BFS |
+| --- | --- | --- |
+| 课件用 `firstedge` 头插 | 2，1 | 0 → 2 → 1 |
+| 老师用 `outs->insertLast` 尾插 | 1，2 | 0 → 1 → 2 |
+| 矩阵按列下标递增扫描 | 1，2 | 0 → 1 → 2 |
+
 <details markdown="1">
-<summary>展开 C++ 实现　邻接表头插构造有向图、DFS 和 BFS（第 74–79 页）</summary>
+<summary>课堂 C++ · LGraph 两种构造、addVertex、addEdge、DFS 和 BFS</summary>
+
+对应 `LGraphDemo_DSA_261119_1420.cpp`。`addVertex` 新建顶点和两个空表。沿 `outs` 找到的是邻点指针，要查回顶点下标，才能访问 `visited`。BFS 用 `findIndex(eNode->data)`，DFS 用 `verList.locateEle(eNode)`。
+
+```cpp
+template <class T>
+struct Edge {
+    T start;
+    T end;
+};
+
+template <class T>
+struct graphNode {
+    T data;
+    VecList<graphNode<T>*>* ins;   // 指向当前顶点的邻点
+    VecList<graphNode<T>*>* outs;  // 当前顶点指向的邻点
+};
+
+template <class T>
+class LGraph {
+private:
+    int numVer;
+    VecList<graphNode<T>*> verList;
+    bool directed;
+
+    int findIndex(T x) {
+        for (int i = 0; i < numVer; i++) {
+            if (verList.getEleAtPos(i)->data == x)
+                return i;
+        }
+        return -1;
+    }
+
+    void BFShelper(int st, bool* visited) {
+        LinkQueue<int> q;
+        visited[st] = true;
+        cout << verList.getEleAtPos(st)->data << " ";
+        q.enQueue(st);
+        while (!q.isEmpty()) {
+            int sInd = q.deQueue();
+            graphNode<T>* sNode = verList.getEleAtPos(sInd);
+            for (int i = 0; i < sNode->outs->getLength(); i++) {
+                graphNode<T>* eNode = sNode->outs->getEleAtPos(i);
+                int eInd = findIndex(eNode->data);
+                if (visited[eInd]) continue;
+                cout << eNode->data << " ";
+                visited[eInd] = true;
+                q.enQueue(eInd);
+            }
+        }
+    }
+
+    void DFShelper(int st, bool* visited) {
+        visited[st] = true;
+        cout << verList.getEleAtPos(st)->data << " ";
+        graphNode<T>* sNode = verList.getEleAtPos(st);
+        for (int i = 0; i < sNode->outs->getLength(); i++) {
+            graphNode<T>* eNode = sNode->outs->getEleAtPos(i);
+            int eInd = verList.locateEle(eNode);
+            if (visited[eInd]) continue;
+            DFShelper(eInd, visited);
+        }
+    }
+
+public:
+    LGraph(T* arr, int n, bool dir = false) {
+        numVer = 0;
+        directed = dir;
+        for (int i = 0; i < n; i++) {
+            addVertex(arr[i]);
+        }
+    }
+
+    LGraph(T* arr, int n, Edge<T>** eArr, int e, bool dir = false)
+        : LGraph(arr, n, dir) {
+        for (int i = 0; i < e; i++) {
+            addEdge(eArr[i]->start, eArr[i]->end);
+        }
+    }
+
+    ~LGraph() {
+        for (int i = 0; i < numVer; i++) {
+            graphNode<T>* delNode = verList.getEleAtPos(i);
+            delete delNode->ins;
+            delete delNode->outs;
+            delete delNode;
+        }
+    }
+
+    void addVertex(T x) {
+        numVer++;
+        graphNode<T>* newNode = new graphNode<T>;
+        newNode->data = x;
+        newNode->ins = new VecList<graphNode<T>*>;
+        newNode->outs = new VecList<graphNode<T>*>;
+        verList.insertLast(newNode);
+    }
+
+    void addEdge(Edge<T> e) {
+        addEdge(e.start, e.end);
+    }
+
+    void addEdge(T st, T en) {
+        int sInd = findIndex(st);
+        int eInd = findIndex(en);
+        if (sInd == -1 || eInd == -1) return;
+        graphNode<T>* sNode = verList.getEleAtPos(sInd);
+        graphNode<T>* eNode = verList.getEleAtPos(eInd);
+        if (sNode->outs->locateEle(eNode) != -1) return;
+        sNode->outs->insertLast(eNode);
+        eNode->ins->insertLast(sNode);
+        if (directed) return;
+        eNode->outs->insertLast(sNode);
+        sNode->ins->insertLast(eNode);
+    }
+
+    void printBFS() {
+        bool* visited = new bool[numVer];
+        for (int i = 0; i < numVer; i++) {
+            visited[i] = false;
+        }
+        for (int i = 0; i < numVer; i++) {
+            if (!visited[i]) BFShelper(i, visited);
+        }
+        delete[] visited;
+        cout << endl;
+    }
+
+    void printDFS() {
+        bool* visited = new bool[numVer];
+        for (int i = 0; i < numVer; i++) {
+            visited[i] = false;
+        }
+        for (int i = 0; i < numVer; i++) {
+            if (!visited[i]) DFShelper(i, visited);
+        }
+        delete[] visited;
+        cout << endl;
+    }
+};
+```
+
+</details>
+
+<details markdown="1">
+<summary>课件对照 C++ · 邻接表头插构造有向图、DFS 和 BFS（第 74–79 页）</summary>
 
 下面沿用 `<iostream>`、`<queue>` 和 `using namespace std;`。与矩阵版相比，找邻接点的操作变成了沿 `firstedge` 和 `next` 走链表。
 
@@ -429,3 +720,16 @@ struct ALGraph {
 | 顶点次序和存储约定固定后 | 唯一 | 一般不唯一，边表中的结点次序可变 |
 
 **遍历的时间怎么算？** 每个顶点只访问一次，但每次都要找它的邻接点。邻接矩阵共扫描 n 行，每行 n 项。邻接表共扫描 n 个表头和 e 个（有向）或 2e 个（无向）边表结点。两种存储下，`visited` 加递归栈或队列的辅助空间最坏均为 **O(n)**。
+
+<a name="class-cost"></a>
+
+**读代码算复杂度时，先看怎样取得下标。** 上表的邻接表直接存 `adjvex`，老师的 `LGraph` 多了一步查找。
+
+| 课堂代码 | 计算依据 | 时间 |
+| --- | --- | --- |
+| `AMGraph` 建图 | 初始化 n² 个位置，每条边按顶点名顺序查找两次 | 最坏 O(n² + ne) |
+| `AMGraph` 完整 DFS 或 BFS | 已知下标，访问每个顶点时扫描整行 | O(n²) |
+| `LGraph` 求某点的入度、出度 | 已知顶点指针，读 `ins`、`outs` 的 `getLength()` | O(1) |
+| `LGraph` 完整 DFS 或 BFS | 每个出邻点都要在 `verList` 里顺序查一次，单次最坏 O(n) | 最坏 O(n + ne) |
+
+老师的有向图里，`outs` 共存 e 个邻点指针，`ins` 也存 e 个。无向图把两个方向都存下，所以各有 2e 个。这里数的是**指针条目**，课件普通邻接表数的是**边表结点**。如果在 `graphNode` 里再存自己的下标并在顶点变动时维护它，遍历时可以直接取下标，时间就回到 O(n + e)。

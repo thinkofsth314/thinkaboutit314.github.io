@@ -13,12 +13,22 @@
 
 **代码直达**　[Prim](#code-prim) · [Kruskal](#code-kruskal) · [Dijkstra](#code-dijkstra) · [Floyd](#code-floyd) · [拓扑排序](#code-topo) · [关键路径](#code-aoe) · [强化题](#code-practice)
 
-各段代码都放在 `AMGraph<T>` 的 `public` 区域。顶点下标从 0 开始，`adjMatrix[i][j] == 0` 表示无边，带权例题使用正整数边权。若允许零权边，矩阵需要换用专门的无边标记，并同步修改判断条件。
+**课堂版**按老师的源文件整理，保留原来的函数名、变量名和主要循环。在对应源文件的 `AMGraph<T>` 类里，用下文代码替换 `public` 区域的同名函数。课堂源码中长度运行时才确定的局部数组，下面改用 `vector`，文件开头补上 `#include <vector>`，沿用 `using namespace std;`。省略了逐轮打印图的语句，补了越界检查和内存释放。若编译整份老师源码，其他函数中仍有变长数组，可以用 `g++ -std=gnu++11`。
+
+| 先找哪份代码 | 对应文件 | 手算时先看什么 |
+| --- | --- | --- |
+| [Prim](#code-prim) 和 [Kruskal](#code-kruskal) | `prim_kruskal.cpp` | `dist` 是一条边的权，`compNum[i]` 是分量编号 |
+| [Dijkstra](#code-dijkstra) 和 [Floyd](#code-floyd) | `AMNet_Floyd_DSA_261126_1420.cpp` | `preNode` 存下标，`prev` 存顶点名。该文件也有另一版最小生成树 |
+| [拓扑排序](#code-topo) | `AMGraph_Topo_DSA_261126_1420.cpp` | 按下标反复扫描，队列只保存已排好的结果 |
+
+**练习版**配下面的公共框架使用。每个算法选一种实现即可，同名函数不要重复粘贴。关键路径和强化题都用练习版框架。
+
+**存储约定**　顶点下标从 0 开始。课件的网用 ∞ 表示无边，这几份代码用 `adjMatrix[i][j] == 0` 表示无边，带权例题使用正整数边权，路径长度在 `int` 范围内。若允许零权边，要另设无边标记并同步修改判边条件。
 
 <details markdown="1">
-<summary>展开公共框架　用 C++11 单独运行某个算法</summary>
+<summary>练习版公共框架 · 用 C++11 单独运行某个算法</summary>
 
-有课堂图类时可直接用下文的成员函数。单独练习时，把要运行的代码放到下面标注的位置，再在 `main` 中调用。顶点名互不相同。这里用标准队列提供与课堂 `LinkQueue` 相同的三个操作。
+把要运行的练习版代码放到下面标注的位置，再在 `main` 中调用。顶点名互不相同。这里用标准队列提供与课堂 `LinkQueue` 相同的三个操作。
 
 ```cpp
 #include <algorithm>
@@ -146,19 +156,19 @@ int main() {
 
 采用邻接矩阵。对 V − U 中的每个顶点 i，只保留从 U 连到它的最轻边。
 
-| 自己代码里的数组 | 课件写法 | 含义 |
+| 课堂代码 | 课件写法 | 含义 |
 | --- | --- | --- |
 | `isInU[i]` | i 是否属于 U | 顶点 i 是否已选 |
-| `minEdge[i]` | `shortEdge[i].lowcost` | 从 U 接到 i 的最小**单条边权**，无边时为 ∞ |
-| `from[i]` | `shortEdge[i].adjvex` | 该候选边在 U 里的端点下标，无候选边时为 −1 |
+| `dist[i]` | `shortEdge[i].lowcost` | 从 U 接到 i 的最小**单条边权**。无候选边时，课件写 ∞，老师写 −1 |
+| `from[i]` | `shortEdge[i].adjvex` | 这条候选边在 U 里的端点下标，无候选边时为 −1 |
 
-初始化时只把第 0 个顶点放入 U，`minEdge[i]` 取 0 到 i 的直接边权，有边时 `from[i] = 0`。每轮在集合外选 `minEdge` 最小的顶点 k，加入边 `(from[k], k)` 和顶点 k。
+初始化时只把第 0 个顶点放入 U。若 0 到 i 有边，`dist[i]` 取直接边权，`from[i] = 0`。每轮从集合外挑一个 `dist` 有效且最小的顶点 k，把边 `(from[k], k)` 加入生成树，把 k 加入 U。
 
-**更新**时，对仍在 U 外的 i，只有当 k 到 i 有边且这条边更轻（或原先没有候选边）才同时改写 `minEdge[i]` 和 `from[i]`。若 k 到 i 无边，保留原候选边。
+**更新时只看新边。** 对仍在 U 外的 i，先检查 k 到 i 是否有边。若有，且它比原候选边更轻或原来没有候选边，就同时改写 `dist[i]` 和 `from[i]`。练习版把这个 `dist` 改名为 `minEdge`，便于和 [Dijkstra 的累计距离](#compare-dist) 区分。
 
 #### 例　从 A 开始（第 89–97 页）
 
-原图有 9 条边，按权值排列为 BE(12)、CD(17)、AF(19)、CF(25)、DF(25)、EF(26)、AB(34)、DE(38)、AC(46)。表中 `F/25` 表示 `from = F`、`minEdge = 25`，横线表示该点已选。
+原图有 9 条边，按权值排列为 BE(12)、CD(17)、AF(19)、CF(25)、DF(25)、EF(26)、AB(34)、DE(38)、AC(46)。表中 `F/25` 表示 `from` 指向 F、`dist = 25`，横线表示该点已选。
 
 | 本轮加入后 U 中的顶点 | B | C | D | E | F | 下一条边 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -172,8 +182,123 @@ F 加入后，C 的候选值由 46 降到 25。D 加入后，DE 的权为 38，�
 
 <a name="code-prim"></a>
 
+**同一条 FC，为什么写 25？** 已经选了 AF(19)，此时 U = {A,F}。把 C 接到树上，可以选 AC(46) 或 FC(25)，新增的代价是 **25**。若问从 A 经 F 到 C 走多远，才算 **19 + 25 = 44**。
+
 <details markdown="1">
-<summary>展开 C++ 实现　Prim 最小生成树 · PrimMST()</summary>
+<summary>课堂 C++ · PrimMST() 用 dist 和 from 选边</summary>
+
+`prim_kruskal.cpp` 从下标 1 开始扫描，因为第 0 个顶点已经在 U 中。`minInd` 是新加入的顶点，`from[minInd]` 是它在树中的邻点。返回的树用完后由调用者 `delete`。
+
+```cpp
+AMGraph<T>* PrimMST() {
+    if (directed || numVer == 0) return nullptr;
+    vector<T> arr(numVer);
+    for (int i = 0; i < numVer; i++)
+        arr[i] = verList.getEleAtPos(i);
+    AMGraph<T>* amg = new AMGraph<T>(arr.data(), numVer, false);
+
+    vector<bool> isInU(numVer, false);
+    vector<int> dist(numVer, -1), from(numVer, -1);
+    isInU[0] = true;
+    int numU = 1;
+    for (int i = 1; i < numVer; i++) {
+        if (adjMatrix[0][i] == 0) continue;
+        dist[i] = adjMatrix[0][i];
+        from[i] = 0;
+    }
+
+    while (numU < numVer) {
+        int minDist = -1, minInd = -1;
+        for (int i = 1; i < numVer; i++) {
+            if (isInU[i] || dist[i] == -1) continue;
+            if (minDist == -1 || dist[i] < minDist) {
+                minDist = dist[i];
+                minInd = i;
+            }
+        }
+        if (minInd == -1) {  // 没有边能再接出一个点
+            delete amg;
+            return nullptr;
+        }
+        isInU[minInd] = true;
+        numU++;
+        amg->addEdge(verList.getEleAtPos(minInd),
+                     verList.getEleAtPos(from[minInd]), minDist);
+
+        for (int i = 1; i < numVer; i++) {
+            if (isInU[i] || adjMatrix[minInd][i] == 0) continue;
+            // 新候选只有一条边，不加 dist[minInd]
+            if (dist[i] == -1 || adjMatrix[minInd][i] < dist[i]) {
+                dist[i] = adjMatrix[minInd][i];
+                from[i] = minInd;
+            }
+        }
+    }
+    return amg;
+}
+```
+
+</details>
+
+<details markdown="1">
+<summary>课堂 C++ · 另一版 PrimMST() 用 fromWhichU、tmpV、tmpW</summary>
+
+`AMNet_Floyd_DSA_261126_1420.cpp` 中的 `fromWhichU`、`tmpV`、`tmpW` 分别对应上一版的 `from`、`minInd`、`minDist`。这一版读 `adjMatrix[i][tmpV]`，因为无向图的矩阵对称，交换这两个下标不影响结果。
+
+```cpp
+AMGraph<T>* PrimMST() {
+    if (directed || numVer == 0) return nullptr;
+    vector<T> vers(numVer);
+    for (int i = 0; i < numVer; i++)
+        vers[i] = verList.getEleAtPos(i);
+    AMGraph<T>* amg = new AMGraph<T>(vers.data(), numVer);
+
+    vector<bool> isInU(numVer, false);
+    vector<int> dist(numVer, -1), fromWhichU(numVer, -1);
+    isInU[0] = true;
+    dist[0] = 0;
+    int countU = 1;
+    for (int i = 1; i < numVer; i++) {
+        if (adjMatrix[0][i] == 0) continue;
+        dist[i] = adjMatrix[0][i];
+        fromWhichU[i] = 0;
+    }
+
+    while (countU < numVer) {
+        int tmpW = -1, tmpV = -1;
+        for (int i = 0; i < numVer; i++) {
+            if (isInU[i] || dist[i] == -1) continue;
+            if (tmpW == -1 || dist[i] < tmpW) {
+                tmpW = dist[i];
+                tmpV = i;
+            }
+        }
+        if (tmpV == -1) {  // 没有边能再接出一个点
+            delete amg;
+            return nullptr;
+        }
+        isInU[tmpV] = true;
+        countU++;
+        amg->addEdge(verList.getEleAtPos(tmpV),
+                     verList.getEleAtPos(fromWhichU[tmpV]), tmpW);
+
+        for (int i = 0; i < numVer; i++) {
+            if (isInU[i] || adjMatrix[i][tmpV] == 0) continue;
+            // 新候选只有一条边，不加 dist[tmpV]
+            if (dist[i] == -1 || adjMatrix[i][tmpV] < dist[i]) {
+                dist[i] = adjMatrix[i][tmpV];
+                fromWhichU[i] = tmpV;
+            }
+        }
+    }
+    return amg;
+}
+```
+
+</details>
+
+<details markdown="1">
+<summary>练习版 C++ · Prim 用 minEdge 记单条边权</summary>
 
 `minEdge[i]` 是原笔记中 Prim 的 `dist[i]`，用 −1 表示还没有边可以接到 i。选中 k 后，只比较**新边的权值** `adjMatrix[k][i]`。函数返回新树的指针，输入为有向图、空图或非连通图时返回 `nullptr`。
 
@@ -235,7 +360,7 @@ AMGraph<T>* PrimMST() {
 
 </details>
 
-**复杂度**　矩阵版每轮扫描一次候选值，再扫描新顶点的一行，共 n−1 轮，时间 **O(n²)**，三个辅助数组占 **O(n)** 空间。适合稠密图。
+**复杂度**　矩阵版每轮扫描一次候选值，再扫描新顶点的一行或一列，共 n−1 轮，时间 **O(n²)**。除返回的树外，辅助空间 **O(n)**。新树也用邻接矩阵存储，占 O(n²) 空间。适合稠密图。
 
 ### 3、克鲁斯卡尔（Kruskal）算法
 
@@ -261,7 +386,171 @@ AMGraph<T>* PrimMST() {
 
 总代价仍为 **12 + 17 + 19 + 25 + 26 = 99**。若先考察同权的 DF，再考察 CF，就会选 DF、舍 CF，得到另一棵代价同为 99 的最小生成树。
 
-#### 代码实现　边集数组和并查集
+<a name="code-kruskal"></a>
+
+#### 课堂写法　给每个顶点直接标上分量编号
+
+**判断是否成环**只要比较两个端点的分量编号。编号相同就跳过，编号不同就收下这条边，分量数减 1。合并时要改掉**整个分量**的编号，只改边的两个端点会漏掉已与它们连通的其他点。
+
+| 看哪一项 | `prim_kruskal.cpp` | `AMNet_Floyd_DSA_261126_1420.cpp` |
+| --- | --- | --- |
+| 存边 | `edges[i]` 存两个顶点名和权值 | `edgeSt[i]`、`edgeEn[i]` 存下标，`weight[i]` 存权值 |
+| 顶点 i 的分量编号 | `compNum[i]` | `componentNum[i]` |
+| 还剩几个分量 | `compCount` | `compNum` |
+| 合并规则 | 两个分量统一用较小的编号 | 终点所在分量改用起点所在分量的编号 |
+
+按 A、B、C、D、E、F 的顺序，把上面例题的两个编号数组并排写出来。上三角按行取边，相同权值不交换，所以先看 CF，再看 DF。
+
+| 刚处理的边 | 第一份的 `compNum[]` | 第二份的 `componentNum[]` | 分量数 |
+| --- | --- | --- | --- |
+| 初始 | `0 1 2 3 4 5` | `0 1 2 3 4 5` | 6 |
+| BE | `0 1 2 3 1 5` | `0 1 2 3 1 5` | 5 |
+| CD | `0 1 2 2 1 5` | `0 1 2 2 1 5` | 4 |
+| AF | `0 1 2 2 1 0` | `0 1 2 2 1 0` | 3 |
+| CF | `0 1 0 0 1 0` | `2 1 2 2 1 2` | 2 |
+| DF，舍去 | `0 1 0 0 1 0` | `2 1 2 2 1 2` | 2 |
+| EF | `0 0 0 0 0 0` | `1 1 1 1 1 1` | 1 |
+
+合并 CF 时，第一份取 0，第二份沿用 C 的编号 2。两种写法中 D、F 都已有相同的编号，所以都会舍去 DF。
+
+<details markdown="1">
+<summary>课堂 C++ · KruskalMST() 用 Edge 数组、compNum 和 compCount</summary>
+
+`prim_kruskal.cpp` 的 `Edge<T>` 有 `start`、`end`、`weight` 三个成员。查分量之前先把顶点名转为下标。老师的例题默认图连通，以下两版都加了边数上界，边用完还不连通时返回 `nullptr`。
+
+```cpp
+AMGraph<T>* KruskalMST() {
+    if (directed || numVer == 0) return nullptr;
+    vector<T> arr(numVer);
+    for (int i = 0; i < numVer; i++)
+        arr[i] = verList.getEleAtPos(i);
+    AMGraph<T>* amg = new AMGraph<T>(arr.data(), numVer, false);
+
+    // 对称矩阵只读上三角，无向边只收一次
+    vector<Edge<T>> edges(numEdge);
+    int index = 0;
+    for (int i = 0; i < numVer; i++) {
+        for (int j = i + 1; j < numVer; j++) {
+            if (adjMatrix[i][j] == 0) continue;
+            edges[index].start = verList.getEleAtPos(i);
+            edges[index].end = verList.getEleAtPos(j);
+            edges[index].weight = adjMatrix[i][j];
+            index++;
+        }
+    }
+
+    for (int i = 0; i < numEdge; i++) {
+        for (int j = 0; j + 1 < numEdge; j++) {
+            if (edges[j].weight > edges[j + 1].weight) {
+                Edge<T> ed = edges[j];
+                edges[j] = edges[j + 1];
+                edges[j + 1] = ed;
+            }
+        }
+    }
+
+    int compCount = numVer;
+    vector<int> compNum(numVer);
+    for (int i = 0; i < numVer; i++) compNum[i] = i;
+
+    index = 0;
+    while (compCount > 1 && index < numEdge) {
+        Edge<T> ed = edges[index++];
+        int sInd = verList.locateEle(ed.start);
+        int eInd = verList.locateEle(ed.end);
+        if (compNum[sInd] == compNum[eInd]) continue;
+
+        amg->addEdge(ed);
+        compCount--;
+        // 修改数组前保存两个旧编号，避免改到一半丢失原来的编号
+        int oldNum1 = compNum[sInd], oldNum2 = compNum[eInd];
+        int newComp = oldNum1 < oldNum2 ? oldNum1 : oldNum2;
+        for (int i = 0; i < numVer; i++) {
+            if (compNum[i] == oldNum1 || compNum[i] == oldNum2)
+                compNum[i] = newComp;
+        }
+    }
+    if (compCount > 1) {
+        delete amg;
+        return nullptr;
+    }
+    return amg;
+}
+```
+
+</details>
+
+<details markdown="1">
+<summary>课堂 C++ · 另一版 KruskalMST() 用三个数组、componentNum 和 compNum</summary>
+
+`AMNet_Floyd_DSA_261126_1420.cpp` 直接保存下标，判断分量时可以直接查数组。合并之前先记住终点原来所属分量的编号。
+
+```cpp
+AMGraph<T>* KruskalMST() {
+    if (directed || numVer == 0) return nullptr;
+    vector<T> vers(numVer);
+    for (int i = 0; i < numVer; i++)
+        vers[i] = verList.getEleAtPos(i);
+    AMGraph<T>* amg = new AMGraph<T>(vers.data(), numVer);
+
+    vector<int> edgeSt(numEdge), edgeEn(numEdge), weight(numEdge);
+    int index = 0;
+    for (int i = 0; i < numVer; i++) {
+        for (int j = i + 1; j < numVer; j++) {
+            if (adjMatrix[i][j] == 0) continue;
+            edgeSt[index] = i;
+            edgeEn[index] = j;
+            weight[index] = adjMatrix[i][j];
+            index++;
+        }
+    }
+    for (int i = 0; i < numEdge; i++) {
+        for (int j = 0; j + 1 < numEdge; j++) {
+            if (weight[j] <= weight[j + 1]) continue;
+            // 同一条边的三个数据必须一起交换
+            int tmp = weight[j];
+            weight[j] = weight[j + 1];
+            weight[j + 1] = tmp;
+            tmp = edgeSt[j];
+            edgeSt[j] = edgeSt[j + 1];
+            edgeSt[j + 1] = tmp;
+            tmp = edgeEn[j];
+            edgeEn[j] = edgeEn[j + 1];
+            edgeEn[j + 1] = tmp;
+        }
+    }
+
+    vector<int> componentNum(numVer);
+    for (int i = 0; i < numVer; i++) componentNum[i] = i;
+    int compNum = numVer;
+    index = 0;
+    while (compNum > 1 && index < numEdge) {
+        int u = edgeSt[index], v = edgeEn[index];
+        int w = weight[index++];
+        if (componentNum[u] == componentNum[v]) continue;
+
+        amg->addEdge(verList.getEleAtPos(u), verList.getEleAtPos(v), w);
+        int numToSetTo = componentNum[u];
+        int numNeedingChange = componentNum[v];
+        for (int i = 0; i < numVer; i++) {
+            if (componentNum[i] == numNeedingChange)
+                componentNum[i] = numToSetTo;
+        }
+        compNum--;
+    }
+    if (compNum > 1) {
+        delete amg;
+        return nullptr;
+    }
+    return amg;
+}
+```
+
+</details>
+
+**课堂版复杂度**　从矩阵取边用 O(n²)，冒泡排序用 O(e²)。每次成功合并扫描 n 个顶点，最多合并 n−1 次。第一份按顶点名查下标还需 O(ne)。因为 2ne ≤ n² + e²，两份总时间都是 **O(n² + e²)**，除返回的树外辅助空间 O(n + e)。
+
+#### 课件写法　边集数组和并查集
 
 边集数组的每一项用三元组 `(from, to, weight)` 保存。另用 `parent` 数组记录各顶点在并查集里的双亲。
 
@@ -284,10 +573,8 @@ AMGraph<T>* PrimMST() {
 
 第 115 页按 A 至 F 编号 0 至 5。考察 DF 时，D 的查找链是 3 → 2，F 的查找链是 5 → 0 → 2。直接双亲虽然不同，根却都是 2，所以舍去 DF。
 
-<a name="code-kruskal"></a>
-
 <details markdown="1">
-<summary>展开 C++ 实现　Kruskal 最小生成树 · KruskalMST()</summary>
+<summary>练习版 C++ · Kruskal 用排序和并查集</summary>
 
 沿用课件的 `parent[root] == -1` 约定。`findRoot` 在回溯时让沿途顶点直接指向根，这就是路径压缩。合并时把较小的树挂到较大的树下，`size` 只在根的位置记录分量大小。
 
@@ -362,7 +649,7 @@ AMGraph<T>* KruskalMST() {
 
 </details>
 
-**复杂度**　比较排序用 O(e log e)。课件中朴素的 `parent` 查找一次最坏要走 O(n) 层，全部查找最坏 O(en)。若已给出边集数组，且并查集使用按秩合并和路径压缩，连通图上总时间通常记为 **O(e log e)**，主要花在排序上。Kruskal 适合稀疏图。
+**并查集版复杂度**　练习版的 `sort` 用 O(e log e)。课件中朴素的 `parent` 查找一次最坏要走 O(n) 层，全部查找最坏 O(en)。若已给出边集数组，且并查集使用按秩合并和路径压缩，连通图上总时间通常记为 **O(e log e)**，主要花在排序上。Kruskal 适合稀疏图。
 
 ## 二、最短路径算法
 
@@ -426,8 +713,80 @@ E 的前驱最终为 C，C 的前驱为 D，D 的前驱为 A。倒推得到 E �
 
 <a name="code-dijkstra"></a>
 
+**课堂版怎样记录路径？**　`g.printDijkstra('A')` 传入顶点名，`sIndex` 才是源点的下标。`isInS` 标记已确定的点，`countS` 记录个数。`dist[i] == -1` 表示暂时不可达，`preNode[i]` 只存 i 的**直接前驱下标**，每次缩短距离时一起改。
+
+按 A 至 E 编号 0 至 4。上题最后 `preNode = [-1, 0, 3, 0, 2]`。从 E 往回查，依次把 4、2、3、0 压入栈，弹出时就得到 A → D → C → E。源点的前驱也是 −1，判断不可达要看 `dist`。
+
 <details markdown="1">
-<summary>展开 C++ 实现　Dijkstra 单源最短路径 · 求距离、记录前驱、还原路径</summary>
+<summary>课堂 C++ · printDijkstra(T st) 传顶点名，用 preNode 和栈还原路径</summary>
+
+对应 `AMNet_Floyd_DSA_261126_1420.cpp`。原程序在最后多压入一个 −1 再弹掉。下面在压栈前判断，遇到 −1 就停。
+
+```cpp
+void printDijkstra(T st) {
+    int sIndex = verList.locateEle(st);
+    if (sIndex == -1) return;
+    vector<int> dist(numVer, -1), preNode(numVer, -1);
+    vector<bool> isInS(numVer, false);
+
+    dist[sIndex] = 0;
+    isInS[sIndex] = true;
+    int countS = 1;
+    for (int i = 0; i < numVer; i++) {
+        if (isInS[i] || adjMatrix[sIndex][i] == 0) continue;
+        dist[i] = adjMatrix[sIndex][i];
+        preNode[i] = sIndex;
+    }
+
+    while (countS < numVer) {
+        int smallestDist = -1, corrIndex = -1;
+        for (int i = 0; i < numVer; i++) {
+            if (isInS[i] || dist[i] == -1) continue;
+            if (corrIndex == -1 || dist[i] < smallestDist) {
+                smallestDist = dist[i];
+                corrIndex = i;
+            }
+        }
+        if (corrIndex == -1) break;  // 余下顶点均不可达
+        isInS[corrIndex] = true;
+        countS++;
+
+        for (int i = 0; i < numVer; i++) {
+            if (isInS[i] || adjMatrix[corrIndex][i] == 0) continue;
+            // 先从源点走到 corrIndex，再沿这条边走到 i
+            int newDist = dist[corrIndex] + adjMatrix[corrIndex][i];
+            if (dist[i] == -1 || newDist < dist[i]) {
+                dist[i] = newDist;
+                preNode[i] = corrIndex;
+            }
+        }
+    }
+
+    for (int i = 0; i < numVer; i++) {
+        cout << verList.getEleAtPos(i) << "  ";
+        if (dist[i] == -1) {
+            cout << "Unreachable" << endl;
+            continue;
+        }
+        LinkStack<int> s;
+        int j = i;
+        while (j != -1) {
+            s.push(j);
+            j = preNode[j];
+        }
+        while (!s.isEmpty()) {
+            cout << verList.getEleAtPos(s.pop());
+            if (!s.isEmpty()) cout << " -> ";
+        }
+        cout << ", cost = " << dist[i] << endl;
+    }
+}
+```
+
+</details>
+
+<details markdown="1">
+<summary>练习版 C++ · Dijkstra 传源点下标，另存距离和前驱</summary>
 
 `start` 是源点下标。`Dijkstra` 把结果写入两个数组，`dist[j]` 存最短距离，`path[j]` 存最短路上 j 的前一个顶点。`printDijkstra` 负责从终点倒推，再正向输出。默认沿出边走，最后一个参数留给篇末的固定终点题。
 
@@ -495,11 +854,16 @@ void printDijkstra(int start) {
 
 **复杂度**　矩阵版每轮选最小值和松弛各用 O(n)，求一个源点到其余所有顶点共 **O(n²)**。用前驱记录路径时，辅助空间 O(n)。轮流以每个顶点为源点调用 n 次，总时间为 **O(n³)**。
 
+<a name="compare-dist"></a>
+
+#### 老师两份代码都叫 dist，写哪一行才能区分？
+
 | 同样在选最小值 | Prim | Dijkstra |
 | --- | --- | --- |
-| 数组中存什么 | `minEdge[j]`，从已选集合接到 j 的最小**单条边权** | `dist[j]`，从源点到 j 的当前最短**路径长度** |
-| 新加入 k 后，拿什么与旧值比较 | `w(k, j)` | `dist[k] + w(k, j)` |
-| 例　AF = 19，FC = 25，AC = 46 | 选中 F 后，`minEdge[C] = 25` | 选中 F 后，`dist[C] = 19 + 25 = 44` |
+| 数组中存什么 | `dist[j]`，从已选集合接到 j 的最小**单条边权** | `dist[j]`，从源点到 j 的当前最短**路径长度** |
+| 新加入 k 后，拿什么与旧值比较 | `adjMatrix[k][j]` | `dist[k] + adjMatrix[k][j]` |
+| 同步记录谁 | `from[j] = k`，选中这条边时接在 k 上 | `preNode[j] = k`，最短路上到 j 的前一步是 k |
+| 例　AF = 19，FC = 25，AC = 46 | 选中 F 后，`dist[C] = 25` | 选中 F 后，`dist[C] = 19 + 25 = 44` |
 | 例　旧值 9，新边权 4 | 更新为 4 | 若到 k 已花 7，则 7 + 4 = 11，保留 9 |
 
 ### 2、每一对顶点之间的最短路径与 Floyd 算法
@@ -537,8 +901,94 @@ void printDijkstra(int start) {
 
 <a name="code-floyd"></a>
 
+**课堂版怎样记录路径？**　老师把 Floyd 写成两个函数，各自做一遍三重循环。`distances()` 返回最短距离矩阵，`preNodeDist(bad)` 返回前驱矩阵。`prev[i][j]` 存的是从 i 到 j 的最短路上，**紧挨着 j 的前一个顶点名**。顶点是字母时可用 `g.preNodeDist(' ')`，前提是空格没有用作顶点名。
+
+| 情况 | `dists[i][j]` | `prev[i][j]` |
+| --- | --- | --- |
+| i = j | 0 | `bad` |
+| 初始化时有直接弧 i → j | 弧权 | i 的顶点名 |
+| 初始化时 i ≠ j 且无直接弧 | −1 | `bad` |
+| 经 k 到 j 首次可达或更短 | `dists[i][k] + dists[k][j]` | `prev[k][j]` |
+
+**为什么不能直接填 k？** 再看 A → D → C → E。按字母顺序，允许 D 作中继点之前，D → C → E 已经比 DE 短。经过 D 更新 A 到 E 时，最后一条边是 CE，所以应填 `prev[D][E]` 中的 **C**。还原路径时固定 A 这一行，从 E 倒查 C、D、A。这里用字母表示行列，代码里要把查出的顶点名转换为下标。
+
 <details markdown="1">
-<summary>展开 C++ 实现　Floyd 全源最短路径 · printFloyd(v1, v2)</summary>
+<summary>课堂 C++ · Floyd 求距离矩阵 distances()</summary>
+
+对应 `AMNet_Floyd_DSA_261126_1420.cpp`。两段距离都有效才能相加，不能拿 −1 参与加法。
+
+```cpp
+int** distances() {
+    int** dists = new int*[numVer];
+    for (int i = 0; i < numVer; i++) {
+        dists[i] = new int[numVer];
+        for (int j = 0; j < numVer; j++)
+            dists[i][j] = adjMatrix[i][j] != 0 ? adjMatrix[i][j] : -1;
+        dists[i][i] = 0;
+    }
+    for (int k = 0; k < numVer; k++) {
+        for (int i = 0; i < numVer; i++) {
+            for (int j = 0; j < numVer; j++) {
+                if (i == j || dists[i][k] == -1 || dists[k][j] == -1)
+                    continue;
+                int newDist = dists[i][k] + dists[k][j];
+                if (dists[i][j] == -1 || newDist < dists[i][j]) {
+                    dists[i][j] = newDist;
+                }
+            }
+        }
+    }
+    return dists;
+}
+```
+
+</details>
+
+<details markdown="1">
+<summary>课堂 C++ · Floyd 求前驱矩阵 preNodeDist(T bad)</summary>
+
+只要距离变短或首次可达，就同步更新前驱。`bad` 必须和所有合法顶点名不同。
+
+```cpp
+T** preNodeDist(T bad) {
+    int** dists = new int*[numVer];
+    T** prev = new T*[numVer];
+    for (int i = 0; i < numVer; i++) {
+        dists[i] = new int[numVer];
+        prev[i] = new T[numVer];
+        for (int j = 0; j < numVer; j++) {
+            dists[i][j] = adjMatrix[i][j] != 0 ? adjMatrix[i][j] : -1;
+            prev[i][j] = adjMatrix[i][j] != 0 ? verList.getEleAtPos(i) : bad;
+        }
+        dists[i][i] = 0;
+        prev[i][i] = bad;
+    }
+    for (int k = 0; k < numVer; k++) {
+        for (int i = 0; i < numVer; i++) {
+            for (int j = 0; j < numVer; j++) {
+                if (i == j || dists[i][k] == -1 || dists[k][j] == -1)
+                    continue;
+                int newDist = dists[i][k] + dists[k][j];
+                if (dists[i][j] == -1 || newDist < dists[i][j]) {
+                    dists[i][j] = newDist;
+                    prev[i][j] = prev[k][j];  // 最后一条边来自 k 到 j 这一段
+                }
+            }
+        }
+    }
+    // 此函数只返回前驱表，距离表用完即可释放
+    for (int i = 0; i < numVer; i++) delete[] dists[i];
+    delete[] dists;
+    return prev;
+}
+```
+
+两个函数返回的矩阵由调用者管理。以 `int** d = g.distances();` 为例，用完先对每一行执行 `delete[] d[i];`，再执行 `delete[] d;`。前驱矩阵同理。
+
+</details>
+
+<details markdown="1">
+<summary>练习版 C++ · Floyd 按课件拼路径字符串，printFloyd(v1, v2)</summary>
 
 v1、v2 是顶点下标。这里沿用原来用字符串保存整条路径的写法，用 `<sstream>` 把顶点数据转为字符串。示例矩阵用 0 表示无边，边权为正数，距离数组中的 −1 表示不可达。
 
@@ -590,7 +1040,7 @@ void printFloyd(int v1, int v2) {
 
 </details>
 
-**复杂度**　Floyd 的三重循环共 O(n³) 次距离比较。用距离矩阵和前驱或下一跳矩阵，时间 **O(n³)**、空间 **O(n²)**。上面用完整字符串记录路径，拼接和保存字符串还要额外花时间和空间。
+**复杂度**　Floyd 的三重循环共 O(n³) 次距离比较。用距离矩阵和前驱或下一跳矩阵，时间 **O(n³)**、空间 **O(n²)**。练习版用完整字符串记录路径，拼接和保存字符串还要额外花时间和空间。
 
 **边权条件**　一般的 Floyd 算法允许负权边。要使所有可达点对都有有限的最短距离，图中不能有负权回路。若有负权边，应使用与合法距离区分开的无穷大标记。
 
@@ -651,12 +1101,73 @@ void printFloyd(int v1, int v2) {
 | F | 无出边 | A |
 | A | 无出边 | 空 |
 
-栈得到 **E → C → B → D → F → A**。若同样按字母顺序入队，使用队列会得到 **B → E → C → D → A → F**。两者都满足弧的先后约束。
-
 <a name="code-topo"></a>
 
+#### 课堂写法　反复扫描入度数组
+
+老师的 `printTopo()` 每趟从下标 0 扫到 n−1，遇到入度为 0 的点，**立刻把它记入结果并删除它的出边**。`inDeg[i]` 从 0 减到 −1，表示已经处理过。队列 `q` 保存排好的结果，所有扫描结束后才出队打印。
+
+| 同一张图 | 下一点怎么选 | 拓扑序列 |
+| --- | --- | --- |
+| 课件用栈 | 后入栈的零入度点先出 | E → C → B → D → F → A |
+| 练习版用候选队列 | 先入队的零入度点先出 | B → E → C → D → A → F |
+| 老师扫 `inDeg` | 继续向右扫，扫过的位置等下一趟 | **B → E → C → D → F → A** |
+
+**手算老师的循环**　第一趟取 B、E。删 E 的出边后 C 入度变成 0，但这一趟已经扫过 C。第二趟取 C、D，删 D 的出边后 A、F 同时变成 0，F 还在右边，当趟就取，A 留到第三趟。第四趟没有变化，`changed` 为假，退出循环。若此时 `numQ < numVer`，剩余子图有环。
+
 <details markdown="1">
-<summary>展开 C++ 实现　拓扑排序 · getTopoOrder(order) 和 printToPo()</summary>
+<summary>课堂 C++ · printTopo() 扫描 inDeg，队列保存结果</summary>
+
+对应 `AMGraph_Topo_DSA_261126_1420.cpp`。这份代码的队列接口是 `EnQueue`、`DeQueue`、`IsEmpty`，读顶点用 `verList.Get`，注意大小写。
+
+```cpp
+void printTopo() {
+    if (!directed) {
+        cout << "Directed graphs only!" << endl;
+        return;
+    }
+    vector<int> inDeg(numVer, 0);
+    for (int i = 0; i < numVer; i++) {
+        for (int j = 0; j < numVer; j++) {
+            if (adjMatrix[j][i] != 0) inDeg[i]++;  // 按列统计入度
+        }
+    }
+
+    LinkQueue<int> q;
+    int numQ = 0;
+    bool changed = true;
+    while (changed) {
+        changed = false;
+        for (int i = 0; i < numVer; i++) {
+            if (inDeg[i] == -1) continue;  // 已排好
+            if (inDeg[i] != 0) continue;   // 还有前驱
+            q.EnQueue(i);
+            numQ++;
+            changed = true;
+            inDeg[i]--;                    // 0 变成 -1
+            for (int j = 0; j < numVer; j++) {
+                if (inDeg[j] == -1) continue;
+                if (adjMatrix[i][j] != 0) inDeg[j]--;  // 按行删出边
+            }
+        }
+    }
+    if (numVer != numQ) {
+        cout << "Loop detected!" << endl;
+        return;
+    }
+    cout << "Topo order: ";
+    while (!q.IsEmpty()) {
+        int tmp = q.DeQueue();
+        cout << verList.Get(tmp) << " ";
+    }
+    cout << endl;
+}
+```
+
+</details>
+
+<details markdown="1">
+<summary>练习版 C++ · 队列维护零入度顶点，getTopoOrder 和 printToPo</summary>
 
 课件用邻接表，在顶点表结点中加一个入度域 `in`。这里沿用自己的邻接矩阵，另开 `inDeg`。队列里放的是**当前可以输出、尚未处理的顶点**，`order` 保存已经排好的顶点。若图有环，只输出判环结果。
 
@@ -711,7 +1222,7 @@ void printToPo() {
 
 </details>
 
-**复杂度**　用邻接表时，每个顶点至多进出栈（队列）一次，每条弧至多删除一次，时间 **O(n + e)**。用邻接矩阵时，统计入度和扫描各行共 **O(n²)**。两种写法的辅助空间均为 O(n)。
+**复杂度**　课件用邻接表维护零入度顶点，每个顶点至多进出栈一次，每条弧至多删除一次，时间 **O(n + e)**。老师的矩阵版先用 O(n²) 统计入度，随后最多做 n 趟有变化的扫描和 1 趟空扫描。每个点只处理一次，内层删边循环合计最多扫 n 行，所以总时间仍为 **O(n²)**。练习版用矩阵和候选队列也为 O(n²)。三种实现的辅助空间均为 O(n)。
 
 ### 2、AOE 网和关键路径
 
@@ -767,9 +1278,9 @@ void printToPo() {
 <a name="code-aoe"></a>
 
 <details markdown="1">
-<summary>展开 C++ 实现　AOE 关键路径 · 工期、四个时间量、关键活动和全部关键路径</summary>
+<summary>练习版 C++ · AOE 关键路径 · 工期、四个时间量、关键活动和全部关键路径</summary>
 
-先复制[拓扑排序](#code-topo)里的 `getTopoOrder`，再加下面两个成员函数，调用 `g.printCriticalPath()`。本题假定只有一个始点和一个终点。先按拓扑序正推，再把同一序列倒过来逆推，最后用 DFS 枚举关键路径。
+五份课堂源码中没有单独的关键路径函数，这里按课件的正推、逆推过程补写。先复制[拓扑排序](#code-topo)练习版里的 `getTopoOrder`，再加下面两个成员函数，调用 `g.printCriticalPath()`。本题假定只有一个始点和一个终点。先按拓扑序正推，再把同一序列倒过来逆推，最后用 DFS 枚举关键路径。
 
 ```cpp
 // critical[u] 只存从 u 出发的关键活动的终点
@@ -943,12 +1454,12 @@ void printCriticalPath() {
 
 ## 四、图算法强化题
 
-这些函数也放在上面的图类里。题目和原来的思路见[算法题 1](./算法题1.md)和[算法题 2](./算法题2.md)。
+这些补充函数都放在篇首练习版的图类里。题目和原来的思路见[算法题 1](./算法题1.md)和[算法题 2](./算法题2.md)。
 
 <a name="code-euler"></a>
 
 <details markdown="1">
-<summary>展开 C++ 实现　欧拉通路与回路判定 · eulerType()</summary>
+<summary>练习版 C++ · 欧拉通路与回路判定 · eulerType()</summary>
 
 对有边的无向简单图，先检查**所有非零度顶点连通**，再数奇度顶点。返回 0 表示无法一笔走完，1 表示有开放欧拉通路，2 表示有欧拉回路。输入为有向图或图中没有边时返回 −1，单独处理。
 
@@ -996,7 +1507,7 @@ int eulerType() {
 <a name="code-bipartite"></a>
 
 <details markdown="1">
-<summary>展开 C++ 实现　二分图判定 · BFS 两色染色</summary>
+<summary>练习版 C++ · 二分图判定 · BFS 两色染色</summary>
 
 `color[i]` 取 −1 表示未分组，取 0、1 表示两组。每个尚未染色的连通分量都要重新启动 BFS。调用 `g.isBipartite(color)`，成功后可根据 `color` 输出两组顶点。
 
@@ -1034,7 +1545,7 @@ bool isBipartite(vector<int>& color) {
 <a name="code-cycles"></a>
 
 <details markdown="1">
-<summary>展开 C++ 实现　有向图和无向图判环 · DFS</summary>
+<summary>练习版 C++ · 有向图和无向图判环 · DFS</summary>
 
 `state` 取 0、1、2，分别表示未访问、在当前递归栈中、已退出递归。无向图要排除沿原边回到父亲的情况。有向图只要遇到**仍在递归栈中的顶点**就找到了环。这里按简单图处理。
 
@@ -1068,7 +1579,7 @@ bool hasCycle() {
 <a name="code-scc"></a>
 
 <details markdown="1">
-<summary>展开 C++ 实现　强连通分量 · Kosaraju 两次 DFS</summary>
+<summary>练习版 C++ · 强连通分量 · Kosaraju 两次 DFS</summary>
 
 第一次沿原图出边 DFS，在**递归返回前**把顶点压栈。第二次按弹栈顺序从未访问的顶点出发，沿反向边 DFS。邻接矩阵从按行查改成按列查，即可遍历转置图。
 
@@ -1119,9 +1630,9 @@ void printStrongCC() {
 <a name="code-reverse"></a>
 
 <details markdown="1">
-<summary>展开 C++ 实现　固定终点的最短路径 · 反向 Dijkstra</summary>
+<summary>练习版 C++ · 固定终点的最短路径 · 反向 Dijkstra</summary>
 
-先复制上面的 [Dijkstra](#code-dijkstra) 函数。传入 `true` 以后，松弛时读取的是 `adjMatrix[j][k]`。原图中 j 到终点的下一站是 k，因此从 j 顺着 `nextNode` 就能正向输出。`end` 传顶点名，例如 `g.distFromAllTo('E')`。
+先复制 [Dijkstra](#code-dijkstra) 练习版的 `Dijkstra` 函数。传入 `true` 以后，松弛时读取的是 `adjMatrix[j][k]`。原图中 j 到终点的下一站是 k，因此从 j 顺着 `nextNode` 就能正向输出。`end` 传顶点名，例如 `g.distFromAllTo('E')`。
 
 ```cpp
 void distFromAllTo(T end) {
@@ -1153,9 +1664,9 @@ void distFromAllTo(T end) {
 <a name="code-bridges"></a>
 
 <details markdown="1">
-<summary>展开 C++ 实现　无向连通图的切割边（桥）· 生成树和跳边 DFS</summary>
+<summary>练习版 C++ · 无向连通图的切割边（桥）· 生成树和跳边 DFS</summary>
 
-沿用原题的思路。桥一定在每一棵生成树中，先调用 [PrimMST](#code-prim) 缩小候选范围。再在**原图**中跳过候选边的两个方向，看两端能否绕路相通。
+沿用原题的思路。桥一定在每一棵生成树中，先调用 [Prim](#code-prim) 练习版的 `PrimMST` 缩小候选范围。再在**原图**中跳过候选边的两个方向，看两端能否绕路相通。
 
 ```cpp
 bool reachWithoutEdge(int cur, int u, int v, vector<bool>& visited) {
