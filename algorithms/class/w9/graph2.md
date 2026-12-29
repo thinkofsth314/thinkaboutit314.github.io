@@ -11,6 +11,111 @@
 | [AOV 网与拓扑排序](#1aov-网和拓扑排序) | 排列全部顶点，使**每一项先后约束**都得到满足。 |
 | [AOE 网与关键路径](#2aoe-网和关键路径) | 在允许并行的工程中，找出**决定最短工期的最长路径**。 |
 
+**代码直达**　[Prim](#code-prim) · [Kruskal](#code-kruskal) · [Dijkstra](#code-dijkstra) · [Floyd](#code-floyd) · [拓扑排序](#code-topo) · [关键路径](#code-aoe) · [强化题](#code-practice)
+
+各段代码都放在 `AMGraph<T>` 的 `public` 区域。顶点下标从 0 开始，`adjMatrix[i][j] == 0` 表示无边，带权例题使用正整数边权。若允许零权边，矩阵需要换用专门的无边标记，并同步修改判断条件。
+
+<details markdown="1">
+<summary>展开公共框架　用 C++11 单独运行某个算法</summary>
+
+有课堂图类时可直接用下文的成员函数。单独练习时，把要运行的代码放到下面标注的位置，再在 `main` 中调用。顶点名互不相同。这里用标准队列提供与课堂 `LinkQueue` 相同的三个操作。
+
+```cpp
+#include <algorithm>
+#include <iostream>
+#include <queue>
+#include <sstream>
+#include <string>
+#include <vector>
+using namespace std;
+
+template <class T>
+struct LinkQueue {
+    queue<T> q;
+
+    bool isEmpty() { return q.empty(); }
+    void enQueue(T x) { q.push(x); }
+    T deQueue() {
+        T x = q.front();
+        q.pop();
+        return x;
+    }
+};
+
+template <class T>
+class AMGraph {
+    struct VertexList {
+        vector<T> data;
+
+        T getEleAtPos(int i) { return data[i]; }
+        int locateEle(T value) {
+            for (int i = 0; i < (int)data.size(); i++) {
+                if (data[i] == value) return i;
+            }
+            return -1;
+        }
+    };
+
+    VertexList verList;
+    int numVer;
+    bool directed;
+    vector<vector<int>> adjMatrix;
+
+public:
+    AMGraph(const T a[], int n, bool isDirected) {
+        numVer = n;
+        directed = isDirected;
+        verList.data.assign(a, a + n);
+        adjMatrix.assign(n, vector<int>(n, 0));
+    }
+
+    void addEdge(T u, T v, int w = 1) {
+        int i = verList.locateEle(u);
+        int j = verList.locateEle(v);
+        if (i == -1 || j == -1) return;
+        adjMatrix[i][j] = w;
+        if (!directed) adjMatrix[j][i] = w;
+    }
+
+    // 在 Prim 或 Kruskal 返回的无向树上调用
+    void printTree() {
+        long long cost = 0;
+        for (int i = 0; i < numVer; i++) {
+            for (int j = i + 1; j < numVer; j++) {
+                int w = adjMatrix[i][j];
+                if (w == 0) continue;
+                cout << verList.getEleAtPos(i) << " - "
+                     << verList.getEleAtPos(j) << "  " << w << endl;
+                cost += w;
+            }
+        }
+        cout << "cost = " << cost << endl;
+    }
+
+    // 在这里粘贴下文的成员函数及其辅助函数
+};
+
+int main() {
+    char names[] = {'A', 'F', 'C'};
+    AMGraph<char> g(names, 3, false);
+    g.addEdge('A', 'F', 19);
+    g.addEdge('A', 'C', 46);
+    g.addEdge('F', 'C', 25);
+    // 粘贴 Dijkstra 那一整段后，取消下一行的注释
+    // g.printDijkstra(0);
+
+    // 练习生成树时，粘贴相应算法，再取消以下三行的注释
+    // AMGraph<char>* tree = g.PrimMST();  // 或 g.KruskalMST()
+    // if (tree != nullptr) tree->printTree();
+    // delete tree;
+    return 0;
+}
+```
+
+调用 `g.printDijkstra(0)` 时，从 A 到 C 输出 A → F → C，距离为 44。Prim 和 Kruskal 返回一棵新树的指针，调用者用完后应 `delete`。关键路径会用到拓扑排序中的 `getTopoOrder`，固定终点最短路径会用到 `Dijkstra`。
+
+</details>
+
 ## 一、最小生成树
 
 ### 1、定义与 MST 性质（第 86–87 页）
@@ -44,16 +149,16 @@
 | 自己代码里的数组 | 课件写法 | 含义 |
 | --- | --- | --- |
 | `isInU[i]` | i 是否属于 U | 顶点 i 是否已选 |
-| `dist[i]` | `shortEdge[i].lowcost` | 从 U 接到 i 的最小**单条边权**，无边时为 ∞ |
+| `minEdge[i]` | `shortEdge[i].lowcost` | 从 U 接到 i 的最小**单条边权**，无边时为 ∞ |
 | `from[i]` | `shortEdge[i].adjvex` | 该候选边在 U 里的端点下标，无候选边时为 −1 |
 
-初始化时只把第 0 个顶点放入 U，`dist[i]` 取 0 到 i 的直接边权，有边时 `from[i] = 0`。每轮在集合外选 `dist` 最小的顶点 k，加入边 `(from[k], k)` 和顶点 k。
+初始化时只把第 0 个顶点放入 U，`minEdge[i]` 取 0 到 i 的直接边权，有边时 `from[i] = 0`。每轮在集合外选 `minEdge` 最小的顶点 k，加入边 `(from[k], k)` 和顶点 k。
 
-**更新**时，对仍在 U 外的 i，只有当 k 到 i 有边且这条边更轻（或原先没有候选边）才同时改写 `dist[i]` 和 `from[i]`。若 k 到 i 无边，保留原候选边。
+**更新**时，对仍在 U 外的 i，只有当 k 到 i 有边且这条边更轻（或原先没有候选边）才同时改写 `minEdge[i]` 和 `from[i]`。若 k 到 i 无边，保留原候选边。
 
 #### 例　从 A 开始（第 89–97 页）
 
-原图有 9 条边，按权值排列为 BE(12)、CD(17)、AF(19)、CF(25)、DF(25)、EF(26)、AB(34)、DE(38)、AC(46)。表中 `F/25` 表示 `from = F`、`dist = 25`，横线表示该点已选。
+原图有 9 条边，按权值排列为 BE(12)、CD(17)、AF(19)、CF(25)、DF(25)、EF(26)、AB(34)、DE(38)、AC(46)。表中 `F/25` 表示 `from = F`、`minEdge = 25`，横线表示该点已选。
 
 | 本轮加入后 U 中的顶点 | B | C | D | E | F | 下一条边 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -65,10 +170,12 @@
 
 F 加入后，C 的候选值由 46 降到 25。D 加入后，DE 的权为 38，大于 FE 的 26，所以 E 的候选边仍是 FE。最终总代价为 **19 + 25 + 17 + 26 + 12 = 99**。
 
-<details markdown="1">
-<summary>展开 C++ 实现　PrimMST()</summary>
+<a name="code-prim"></a>
 
-沿用课堂 `AMGraph<T>` 的成员和接口。这里及后面的矩阵代码约定 `adjMatrix[i][j] == 0` 表示无边，带权示例的边权为正数，`dist` 用 −1 代替 ∞。题目若允许零权边，就要另设无边标记。代码默认已包含所需头文件并使用 `using namespace std;`。
+<details markdown="1">
+<summary>展开 C++ 实现　Prim 最小生成树 · PrimMST()</summary>
+
+`minEdge[i]` 是原笔记中 Prim 的 `dist[i]`，用 −1 表示还没有边可以接到 i。选中 k 后，只比较**新边的权值** `adjMatrix[k][i]`。函数返回新树的指针，输入为有向图、空图或非连通图时返回 `nullptr`。
 
 ```cpp
 AMGraph<T>* PrimMST() {
@@ -82,42 +189,43 @@ AMGraph<T>* PrimMST() {
     AMGraph<T>* amg = new AMGraph<T>(arr.data(), numVer, false);
 
     vector<bool> isInU(numVer, false);
-    vector<int> dist(numVer, -1);
+    vector<int> minEdge(numVer, -1);
     vector<int> from(numVer, -1);
 
     isInU[0] = true;
     for (int i = 1; i < numVer; i++) {
         if (adjMatrix[0][i] != 0) {
-            dist[i] = adjMatrix[0][i];
+            minEdge[i] = adjMatrix[0][i];
             from[i] = 0;
         }
     }
 
     int numU = 1;
     while (numU < numVer) {
-        int minInd = -1;
+        int k = -1;
         for (int i = 0; i < numVer; i++) {
-            if (isInU[i] || dist[i] == -1) continue;
-            if (minInd == -1 || dist[i] < dist[minInd]) {
-                minInd = i;
+            if (isInU[i] || minEdge[i] == -1) continue;
+            if (k == -1 || minEdge[i] < minEdge[k]) {
+                k = i;
             }
         }
-        if (minInd == -1) {  // 还有顶点，但已经没有边能接进来
+        if (k == -1) {  // 还有顶点，但已经没有边能接进来
             delete amg;
             return nullptr;
         }
 
-        isInU[minInd] = true;
+        isInU[k] = true;
         numU++;
-        amg->addEdge(verList.getEleAtPos(from[minInd]),
-                     verList.getEleAtPos(minInd), dist[minInd]);
+        amg->addEdge(verList.getEleAtPos(from[k]),
+                     verList.getEleAtPos(k), minEdge[k]);
 
         for (int i = 0; i < numVer; i++) {
-            int w = adjMatrix[minInd][i];
+            int w = adjMatrix[k][i];
             if (isInU[i] || w == 0) continue;
-            if (dist[i] == -1 || w < dist[i]) {
-                dist[i] = w;
-                from[i] = minInd;
+            // 接入 i 只付这一条边的代价
+            if (minEdge[i] == -1 || w < minEdge[i]) {
+                minEdge[i] = w;
+                from[i] = k;
             }
         }
     }
@@ -176,7 +284,85 @@ AMGraph<T>* PrimMST() {
 
 第 115 页按 A 至 F 编号 0 至 5。考察 DF 时，D 的查找链是 3 → 2，F 的查找链是 5 → 0 → 2。直接双亲虽然不同，根却都是 2，所以舍去 DF。
 
-**复杂度**　比较排序用 O(e log e)。课件中朴素的 `parent` 查找一次最坏要走 O(n) 层，全部查找最坏 O(en)。若并查集使用按秩合并和路径压缩，连通图上总时间通常记为 **O(e log e)**，主要花在排序上。Kruskal 适合稀疏图。
+<a name="code-kruskal"></a>
+
+<details markdown="1">
+<summary>展开 C++ 实现　Kruskal 最小生成树 · KruskalMST()</summary>
+
+沿用课件的 `parent[root] == -1` 约定。`findRoot` 在回溯时让沿途顶点直接指向根，这就是路径压缩。合并时把较小的树挂到较大的树下，`size` 只在根的位置记录分量大小。
+
+```cpp
+struct Edge {
+    int from;
+    int to;
+    int weight;
+};
+
+// 权相同时按两个端点的下标排序，方便复现课件中的选边顺序
+static bool edgeLess(const Edge& a, const Edge& b) {
+    if (a.weight != b.weight) return a.weight < b.weight;
+    if (a.from != b.from) return a.from < b.from;
+    return a.to < b.to;
+}
+
+int findRoot(int v, vector<int>& parent) {
+    if (parent[v] == -1) return v;
+    parent[v] = findRoot(parent[v], parent);
+    return parent[v];
+}
+
+AMGraph<T>* KruskalMST() {
+    if (directed || numVer == 0) return nullptr;
+
+    // 1. 无向图只取上三角，每条边只存一次
+    vector<T> arr(numVer);
+    vector<Edge> edges;
+    for (int i = 0; i < numVer; i++) {
+        arr[i] = verList.getEleAtPos(i);
+        for (int j = i + 1; j < numVer; j++) {
+            if (adjMatrix[i][j] != 0) {
+                edges.push_back({i, j, adjMatrix[i][j]});
+            }
+        }
+    }
+    sort(edges.begin(), edges.end(), edgeLess);
+
+    // 2. 每个顶点自成一个分量
+    vector<int> parent(numVer, -1);
+    vector<int> size(numVer, 1);
+    AMGraph<T>* tree = new AMGraph<T>(arr.data(), numVer, false);
+    int count = 0;
+
+    // 3. 找根判环，异根才收下当前边
+    for (const Edge& edge : edges) {
+        int r1 = findRoot(edge.from, parent);
+        int r2 = findRoot(edge.to, parent);
+        if (r1 == r2) continue;
+
+        tree->addEdge(arr[edge.from], arr[edge.to], edge.weight);
+        if (size[r1] < size[r2]) swap(r1, r2);
+        parent[r2] = r1;
+        size[r1] += size[r2];
+
+        count++;
+        if (count == numVer - 1) break;
+    }
+
+    if (count < numVer - 1) {
+        delete tree;
+        return nullptr;  // 图不连通，无法生成一棵覆盖全图的树
+    }
+    return tree;
+}
+```
+
+`tree->addEdge` 存入的是**原边的两个端点**。`r1` 和 `r2` 只用来合并分量。按大小合并和路径压缩可能改变 `parent` 的形状，同一分量内的点仍会查到同一个根。
+
+从邻接矩阵提取边需要 O(n²)，排序 O(e log e)。这个版本总时间为 **O(n² + e log e)**，除返回的树外，辅助空间为 O(n + e)。
+
+</details>
+
+**复杂度**　比较排序用 O(e log e)。课件中朴素的 `parent` 查找一次最坏要走 O(n) 层，全部查找最坏 O(en)。若已给出边集数组，且并查集使用按秩合并和路径压缩，连通图上总时间通常记为 **O(e log e)**，主要花在排序上。Kruskal 适合稀疏图。
 
 ## 二、最短路径算法
 
@@ -238,12 +424,82 @@ dist[a] = 0
 
 E 的前驱最终为 C，C 的前驱为 D，D 的前驱为 A。倒推得到 E ← C ← D ← A，正向输出 **A → D → C → E**，长度为 **60**。
 
+<a name="code-dijkstra"></a>
+
+<details markdown="1">
+<summary>展开 C++ 实现　Dijkstra 单源最短路径 · 求距离、记录前驱、还原路径</summary>
+
+`start` 是源点下标。`Dijkstra` 把结果写入两个数组，`dist[j]` 存最短距离，`path[j]` 存最短路上 j 的前一个顶点。`printDijkstra` 负责从终点倒推，再正向输出。默认沿出边走，最后一个参数留给篇末的固定终点题。
+
+```cpp
+void Dijkstra(int start, vector<long long>& dist, vector<int>& path,
+              bool reverseEdges = false) {
+    vector<bool> s(numVer, false);
+    dist.assign(numVer, -1);  // -1 表示当前不可达
+    path.assign(numVer, -1);
+    if (start < 0 || start >= numVer) return;
+    dist[start] = 0;
+
+    for (int round = 0; round < numVer; round++) {
+        // 1. 找到集合外、离源点最近的可达顶点 k
+        int k = -1;
+        for (int i = 0; i < numVer; i++) {
+            if (s[i] || dist[i] == -1) continue;
+            if (k == -1 || dist[i] < dist[k]) k = i;
+        }
+        if (k == -1) break;
+        s[k] = true;
+
+        // 2. 看“从源点走到 k，再走一条边到 j”能否缩短距离
+        for (int j = 0; j < numVer; j++) {
+            int w = adjMatrix[k][j];
+            if (reverseEdges) w = adjMatrix[j][k];
+            if (s[j] || w == 0) continue;
+
+            long long newDist = dist[k] + w;
+            if (dist[j] == -1 || newDist < dist[j]) {
+                dist[j] = newDist;
+                path[j] = k;
+            }
+        }
+    }
+}
+
+void printDijkstra(int start) {
+    vector<long long> dist;
+    vector<int> path;
+    Dijkstra(start, dist, path);
+
+    for (int i = 0; i < numVer; i++) {
+        if (dist[i] == -1) {
+            cout << verList.getEleAtPos(i) << " unreachable" << endl;
+            continue;
+        }
+        // i -> 前驱 -> ... -> 源点
+        vector<int> route;
+        for (int v = i; v != -1; v = path[v]) {
+            route.push_back(v);
+        }
+        for (int j = (int)route.size() - 1; j >= 0; j--) {
+            cout << verList.getEleAtPos(route[j]);
+            if (j > 0) cout << " -> ";
+        }
+        cout << " , cost = " << dist[i] << endl;
+    }
+}
+```
+
+以课件中的 A 为下标 0，调用 `g.printDijkstra(0)`，到 E 的一行应为 `A -> D -> C -> E , cost = 60`。只想用距离和前驱数组时，直接调用 `g.Dijkstra(0, dist, path)`。
+
+</details>
+
 **复杂度**　矩阵版每轮选最小值和松弛各用 O(n)，求一个源点到其余所有顶点共 **O(n²)**。用前驱记录路径时，辅助空间 O(n)。轮流以每个顶点为源点调用 n 次，总时间为 **O(n³)**。
 
 | 同样在选最小值 | Prim | Dijkstra |
 | --- | --- | --- |
-| `dist[j]` 比较什么 | 从已选集合连到 j 的**一条边** | 从源点到 j 的**整条路径** |
+| 数组中存什么 | `minEdge[j]`，从已选集合接到 j 的最小**单条边权** | `dist[j]`，从源点到 j 的当前最短**路径长度** |
 | 新加入 k 后，拿什么与旧值比较 | `w(k, j)` | `dist[k] + w(k, j)` |
+| 例　AF = 19，FC = 25，AC = 46 | 选中 F 后，`minEdge[C] = 25` | 选中 F 后，`dist[C] = 19 + 25 = 44` |
 | 例　旧值 9，新边权 4 | 更新为 4 | 若到 k 已花 7，则 7 + 4 = 11，保留 9 |
 
 ### 2、每一对顶点之间的最短路径与 Floyd 算法
@@ -279,8 +535,10 @@ E 的前驱最终为 C，C 的前驱为 D，D 的前驱为 A。倒推得到 E �
 
 例如第二轮，原来的 `path[a][c]` 为 `ac`。由于 4 + 2 < 11，把 `ab` 和 `bc` 拼成 `abc`，同时把 `dist[a][c]` 改成 6。
 
+<a name="code-floyd"></a>
+
 <details markdown="1">
-<summary>展开 C++ 实现　printFloyd(v1, v2)</summary>
+<summary>展开 C++ 实现　Floyd 全源最短路径 · printFloyd(v1, v2)</summary>
 
 v1、v2 是顶点下标。这里沿用原来用字符串保存整条路径的写法，用 `<sstream>` 把顶点数据转为字符串。示例矩阵用 0 表示无边，边权为正数，距离数组中的 −1 表示不可达。
 
@@ -395,17 +653,18 @@ void printFloyd(int v1, int v2) {
 
 栈得到 **E → C → B → D → F → A**。若同样按字母顺序入队，使用队列会得到 **B → E → C → D → A → F**。两者都满足弧的先后约束。
 
+<a name="code-topo"></a>
+
 <details markdown="1">
-<summary>展开 C++ 实现　邻接矩阵和 LinkQueue 版 printToPo()</summary>
+<summary>展开 C++ 实现　拓扑排序 · getTopoOrder(order) 和 printToPo()</summary>
 
 课件用邻接表，在顶点表结点中加一个入度域 `in`。这里沿用自己的邻接矩阵，另开 `inDeg`。队列里放的是**当前可以输出、尚未处理的顶点**，`order` 保存已经排好的顶点。若图有环，只输出判环结果。
 
 ```cpp
-void printToPo() {
-    if (!directed) {
-        cout << "Directed graphs only" << endl;
-        return;
-    }
+// 返回 true 时，order 保存完整的拓扑序，关键路径也用它
+bool getTopoOrder(vector<int>& order) {
+    order.clear();
+    if (!directed) return false;
 
     vector<int> inDeg(numVer, 0);
     for (int i = 0; i < numVer; i++) {
@@ -419,12 +678,9 @@ void printToPo() {
         if (inDeg[i] == 0) q.enQueue(i);
     }
 
-    vector<int> order(numVer);
-    int count = 0;
     while (!q.isEmpty()) {
         int v = q.deQueue();
-        order[count] = v;
-        count++;
+        order.push_back(v);
         for (int j = 0; j < numVer; j++) {
             if (adjMatrix[v][j] == 0) continue;
             inDeg[j]--;
@@ -432,7 +688,16 @@ void printToPo() {
         }
     }
 
-    if (count < numVer) {
+    return (int)order.size() == numVer;
+}
+
+void printToPo() {
+    if (!directed) {
+        cout << "Directed graphs only" << endl;
+        return;
+    }
+    vector<int> order;
+    if (!getTopoOrder(order)) {
         cout << "loop" << endl;
         return;
     }
@@ -498,6 +763,114 @@ void printToPo() {
 - **按边算余量**。找出所有 `e[i] = l[i]` 的弧，沿弧的方向从始点连到终点，列出所有关键路径。
 
 采用邻接表时，拓扑排序、正推、逆推和逐边判定关键活动合计用 **O(n + e)** 时间。若题目还要求列出所有关键路径，枚举时间还取决于路径的条数和长度。
+
+<a name="code-aoe"></a>
+
+<details markdown="1">
+<summary>展开 C++ 实现　AOE 关键路径 · 工期、四个时间量、关键活动和全部关键路径</summary>
+
+先复制[拓扑排序](#code-topo)里的 `getTopoOrder`，再加下面两个成员函数，调用 `g.printCriticalPath()`。本题假定只有一个始点和一个终点。先按拓扑序正推，再把同一序列倒过来逆推，最后用 DFS 枚举关键路径。
+
+```cpp
+// critical[u] 只存从 u 出发的关键活动的终点
+void printRoutes(int u, int sink, const vector<vector<int>>& critical,
+                 vector<int>& route) {
+    route.push_back(u);
+    if (u == sink) {
+        for (int i = 0; i < (int)route.size(); i++) {
+            if (i > 0) cout << " -> ";
+            cout << verList.getEleAtPos(route[i]);
+        }
+        cout << endl;
+    } else {
+        for (int v : critical[u]) {
+            printRoutes(v, sink, critical, route);
+        }
+    }
+    route.pop_back();  // 回到分叉点，继续走下一条关键边
+}
+
+void printCriticalPath() {
+    if (!directed || numVer == 0) {
+        cout << "Invalid AOE network" << endl;
+        return;
+    }
+
+    vector<int> order;
+    if (!getTopoOrder(order)) {
+        cout << "loop" << endl;
+        return;
+    }
+    int source = order.front();
+    int sink = order.back();
+
+    // 1. 按拓扑序正推 ve，所有前置活动中最晚完成的决定开工时刻
+    vector<long long> ve(numVer, 0);
+    vector<bool> hasIn(numVer, false);
+    vector<bool> hasOut(numVer, false);
+    for (int u : order) {
+        for (int v = 0; v < numVer; v++) {
+            int w = adjMatrix[u][v];
+            if (w == 0) continue;
+            hasIn[v] = true;
+            hasOut[u] = true;
+            if (ve[u] + w > ve[v]) ve[v] = ve[u] + w;
+        }
+    }
+    for (int i = 0; i < numVer; i++) {
+        if ((!hasIn[i] && i != source) || (!hasOut[i] && i != sink)) {
+            cout << "Need one source and one sink" << endl;
+            return;
+        }
+    }
+
+    // 2. 以工期为初值，按逆拓扑序求 vl
+    long long duration = ve[sink];
+    vector<long long> vl(numVer, duration);
+    for (int i = numVer - 1; i >= 0; i--) {
+        int u = order[i];
+        for (int v = 0; v < numVer; v++) {
+            int w = adjMatrix[u][v];
+            if (w == 0) continue;
+            if (vl[v] - w < vl[u]) vl[u] = vl[v] - w;
+        }
+    }
+
+    cout << "duration = " << duration << endl;
+    cout << "event  ve  vl" << endl;
+    for (int i = 0; i < numVer; i++) {
+        cout << verList.getEleAtPos(i) << "  " << ve[i] << "  " << vl[i] << endl;
+    }
+
+    // 3. 逐条弧计算 e、l 和余量，星号表示关键活动
+    vector<vector<int>> critical(numVer);
+    cout << "activity  e  l  slack" << endl;
+    for (int u = 0; u < numVer; u++) {
+        for (int v = 0; v < numVer; v++) {
+            int w = adjMatrix[u][v];
+            if (w == 0) continue;
+            long long early = ve[u];
+            long long late = vl[v] - w;
+            cout << verList.getEleAtPos(u) << " -> " << verList.getEleAtPos(v)
+                 << "  " << early << "  " << late << "  " << late - early;
+            if (early == late) {
+                critical[u].push_back(v);
+                cout << "  *";
+            }
+            cout << endl;
+        }
+    }
+
+    // 4. 只沿关键活动走，从始点到终点的每一条路径都要打印
+    vector<int> route;
+    cout << "Critical paths" << endl;
+    printRoutes(source, sink, critical, route);
+}
+```
+
+矩阵版在枚举路径之前用 **O(n²)** 时间。`critical` 存所有关键弧，辅助空间为 **O(n + e)**。DFS 每次回溯都弹出路径末尾的顶点，这样例 2 在 v₄ 分叉时，两条关键路径都能完整打印。
+
+</details>
 
 #### 例 1　最短工期为 10 天（第 155 页）
 
@@ -565,3 +938,257 @@ void printToPo() {
 2. **v₀ → v₁ → v₄ → v₇ → v₈**，长度为 6 + 1 + 7 + 4 = 18。
 
 若只把 a₆ 缩短 1 个时间单位，第二条路径仍要 18，工期仍是 18。若把两条路径共有的 a₀ 缩短 1 个时间单位，两条都降到 17，其他路径都更短，工期就降到 17。要缩短工期，必须让**每一条原关键路径**都缩短，再重新计算最长路径。
+
+<a name="code-practice"></a>
+
+## 四、图算法强化题
+
+这些函数也放在上面的图类里。题目和原来的思路见[算法题 1](./算法题1.md)和[算法题 2](./算法题2.md)。
+
+<a name="code-euler"></a>
+
+<details markdown="1">
+<summary>展开 C++ 实现　欧拉通路与回路判定 · eulerType()</summary>
+
+对有边的无向简单图，先检查**所有非零度顶点连通**，再数奇度顶点。返回 0 表示无法一笔走完，1 表示有开放欧拉通路，2 表示有欧拉回路。输入为有向图或图中没有边时返回 −1，单独处理。
+
+```cpp
+int eulerType() {
+    if (directed) return -1;
+    vector<int> degree(numVer, 0);
+    int start = -1;
+    int odd = 0;
+    for (int i = 0; i < numVer; i++) {
+        for (int j = 0; j < numVer; j++) {
+            if (adjMatrix[i][j] != 0) degree[i]++;
+        }
+        if (degree[i] > 0) start = i;
+        if (degree[i] % 2 == 1) odd++;
+    }
+    if (start == -1) return -1;
+    if (odd != 0 && odd != 2) return 0;
+
+    // 从一个有边的顶点出发，孤立点不影响一笔画
+    vector<bool> visited(numVer, false);
+    LinkQueue<int> q;
+    q.enQueue(start);
+    visited[start] = true;
+    while (!q.isEmpty()) {
+        int u = q.deQueue();
+        for (int v = 0; v < numVer; v++) {
+            if (adjMatrix[u][v] == 0 || visited[v]) continue;
+            visited[v] = true;
+            q.enQueue(v);
+        }
+    }
+    for (int i = 0; i < numVer; i++) {
+        if (degree[i] > 0 && !visited[i]) return 0;
+    }
+    if (odd == 2) return 1;
+    return 2;
+}
+```
+
+两个分离的三角形中每个顶点的度都是 2，但从一个三角形走不到另一个，所以返回 0。矩阵版时间 O(n²)，辅助空间 O(n)。
+
+</details>
+
+<a name="code-bipartite"></a>
+
+<details markdown="1">
+<summary>展开 C++ 实现　二分图判定 · BFS 两色染色</summary>
+
+`color[i]` 取 −1 表示未分组，取 0、1 表示两组。每个尚未染色的连通分量都要重新启动 BFS。调用 `g.isBipartite(color)`，成功后可根据 `color` 输出两组顶点。
+
+```cpp
+bool isBipartite(vector<int>& color) {
+    color.assign(numVer, -1);
+    if (directed) return false;  // 本题输入为无向图
+    LinkQueue<int> q;
+    for (int start = 0; start < numVer; start++) {
+        if (color[start] != -1) continue;
+        color[start] = 0;
+        q.enQueue(start);
+
+        while (!q.isEmpty()) {
+            int u = q.deQueue();
+            for (int v = 0; v < numVer; v++) {
+                if (adjMatrix[u][v] == 0) continue;
+                if (color[v] == -1) {
+                    color[v] = 1 - color[u];
+                    q.enQueue(v);
+                } else if (color[v] == color[u]) {
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+```
+
+若前一个分量是链，后一个分量是三角形，只从第 0 个顶点启动 BFS 会漏掉后面的冲突。矩阵版时间 O(n²)，辅助空间 O(n)。
+
+</details>
+
+<a name="code-cycles"></a>
+
+<details markdown="1">
+<summary>展开 C++ 实现　有向图和无向图判环 · DFS</summary>
+
+`state` 取 0、1、2，分别表示未访问、在当前递归栈中、已退出递归。无向图要排除沿原边回到父亲的情况。有向图只要遇到**仍在递归栈中的顶点**就找到了环。这里按简单图处理。
+
+```cpp
+bool cycleDFS(int u, int parent, vector<int>& state) {
+    state[u] = 1;
+    for (int v = 0; v < numVer; v++) {
+        if (adjMatrix[u][v] == 0) continue;
+        if (!directed && v == parent) continue;
+
+        if (state[v] == 1) return true;
+        if (state[v] == 0 && cycleDFS(v, u, state)) return true;
+    }
+    state[u] = 2;
+    return false;
+}
+
+bool hasCycle() {
+    vector<int> state(numVer, 0);
+    for (int i = 0; i < numVer; i++) {
+        if (state[i] == 0 && cycleDFS(i, -1, state)) return true;
+    }
+    return false;
+}
+```
+
+例如 A → B、A → C、C → B。若先遍历完 B，再从 C 遇到 B，此时 `state[B] == 2`，仍然是无环图。矩阵版时间 O(n²)，辅助空间 O(n)。
+
+</details>
+
+<a name="code-scc"></a>
+
+<details markdown="1">
+<summary>展开 C++ 实现　强连通分量 · Kosaraju 两次 DFS</summary>
+
+第一次沿原图出边 DFS，在**递归返回前**把顶点压栈。第二次按弹栈顺序从未访问的顶点出发，沿反向边 DFS。邻接矩阵从按行查改成按列查，即可遍历转置图。
+
+```cpp
+void finishDFS(int u, vector<bool>& visited, vector<int>& order) {
+    visited[u] = true;
+    for (int v = 0; v < numVer; v++) {
+        if (adjMatrix[u][v] != 0 && !visited[v]) {
+            finishDFS(v, visited, order);
+        }
+    }
+    order.push_back(u);  // 后序入栈
+}
+
+void reverseDFS(int u, vector<bool>& visited) {
+    visited[u] = true;
+    cout << verList.getEleAtPos(u) << " ";
+    for (int v = 0; v < numVer; v++) {
+        if (adjMatrix[v][u] != 0 && !visited[v]) {
+            reverseDFS(v, visited);
+        }
+    }
+}
+
+void printStrongCC() {
+    if (!directed) return;
+    vector<bool> visited(numVer, false);
+    vector<int> order;
+    for (int i = 0; i < numVer; i++) {
+        if (!visited[i]) finishDFS(i, visited, order);
+    }
+
+    visited.assign(numVer, false);
+    while (!order.empty()) {
+        int u = order.back();
+        order.pop_back();
+        if (visited[u]) continue;
+        reverseDFS(u, visited);
+        cout << endl;  // 每行是一个强连通分量
+    }
+}
+```
+
+两遍 DFS 都要覆盖整张图，中途清空访问标记。矩阵版时间 O(n²)，辅助空间 O(n)。若备有邻接表和逆邻接表，两遍共 O(n + e) 时间。
+
+</details>
+
+<a name="code-reverse"></a>
+
+<details markdown="1">
+<summary>展开 C++ 实现　固定终点的最短路径 · 反向 Dijkstra</summary>
+
+先复制上面的 [Dijkstra](#code-dijkstra) 函数。传入 `true` 以后，松弛时读取的是 `adjMatrix[j][k]`。原图中 j 到终点的下一站是 k，因此从 j 顺着 `nextNode` 就能正向输出。`end` 传顶点名，例如 `g.distFromAllTo('E')`。
+
+```cpp
+void distFromAllTo(T end) {
+    int target = verList.locateEle(end);
+    if (target == -1) return;
+
+    vector<long long> dist;
+    vector<int> nextNode;
+    Dijkstra(target, dist, nextNode, true);
+
+    for (int i = 0; i < numVer; i++) {
+        if (dist[i] == -1) {
+            cout << verList.getEleAtPos(i) << " unreachable" << endl;
+            continue;
+        }
+        for (int v = i; v != -1; v = nextNode[v]) {
+            cout << verList.getEleAtPos(v);
+            if (v != target) cout << " -> ";
+        }
+        cout << " , cost = " << dist[i] << endl;
+    }
+}
+```
+
+矩阵版只需运行一次 Dijkstra，时间 O(n²)，辅助空间 O(n)。
+
+</details>
+
+<a name="code-bridges"></a>
+
+<details markdown="1">
+<summary>展开 C++ 实现　无向连通图的切割边（桥）· 生成树和跳边 DFS</summary>
+
+沿用原题的思路。桥一定在每一棵生成树中，先调用 [PrimMST](#code-prim) 缩小候选范围。再在**原图**中跳过候选边的两个方向，看两端能否绕路相通。
+
+```cpp
+bool reachWithoutEdge(int cur, int u, int v, vector<bool>& visited) {
+    if (cur == v) return true;
+    visited[cur] = true;
+    for (int k = 0; k < numVer; k++) {
+        if (adjMatrix[cur][k] == 0 || visited[k]) continue;
+        if ((cur == u && k == v) || (cur == v && k == u)) continue;
+        if (reachWithoutEdge(k, u, v, visited)) return true;
+    }
+    return false;
+}
+
+void printBridges() {
+    AMGraph<T>* tree = PrimMST();
+    if (tree == nullptr) {
+        cout << "Need a connected undirected graph" << endl;
+        return;
+    }
+    for (int u = 0; u < numVer; u++) {
+        for (int v = u + 1; v < numVer; v++) {
+            if (tree->adjMatrix[u][v] == 0) continue;
+            vector<bool> visited(numVer, false);
+            if (!reachWithoutEdge(u, u, v, visited)) {
+                cout << verList.getEleAtPos(u) << " - "
+                     << verList.getEleAtPos(v) << endl;
+            }
+        }
+    }
+    delete tree;
+}
+```
+
+例如三角形 ABC 另接一条 CD，跳过 AB 还能经 C 绕到 B，跳过 CD 就到不了 D。只打印 CD。最多检查 n−1 条树边，矩阵版最坏时间 O(n³)，临时生成树占 O(n²) 空间。
+
+</details>
