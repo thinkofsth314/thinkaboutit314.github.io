@@ -1,0 +1,20 @@
+{
+  "source": "math90 validation images; synthetic geometry; known boxes",
+  "samples": 100,
+  "by_template": {
+    "2x+3=5": 8,
+    "x^{2}+2x+1": 7,
+    "3x^{2}-5y=7": 9,
+    "\\pi x^{2}": 10,
+    "x_{1}+y_{2}": 8,
+    "\\alpha x^{2}+\\beta x+1": 9,
+    "x_{1}^{2}+3": 8,
+    "2\\times3=6": 10,
+    "x\\in\\mathbb{R}": 9,
+    "x^{12}-1": 8
+  },
+  "symbols": 550,
+  "key_hits": 536,
+  "role_hits": 549,
+  "exact": 86
+}

@@ -1,0 +1,644 @@
+{
+  "source": "ink80.zip",
+  "split": "test",
+  "model": "math170 ensemble",
+  "samples": 20,
+  "exact": 0,
+  "edits": 161,
+  "target_tokens": 228,
+  "rows": [
+    {
+      "id": "02da6f52e30f674d",
+      "target": "2^{k}t_{0}",
+      "output": "\\cong\\epsilon_{0}",
+      "exact": false,
+      "symbols": 4,
+      "groups": 3,
+      "edits": 6,
+      "raw": [
+        "cong",
+        "epsilon",
+        "0"
+      ],
+      "keys": [
+        "cong",
+        "epsilon",
+        "0"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "sub"
+      ]
+    },
+    {
+      "id": "00db5331b85f4d47",
+      "target": "N=|V|",
+      "output": "N=1\\vee1",
+      "exact": false,
+      "symbols": 5,
+      "groups": 5,
+      "edits": 3,
+      "raw": [
+        "N",
+        "equal",
+        "1",
+        "vee",
+        "1"
+      ],
+      "keys": [
+        "N",
+        "equal",
+        "1",
+        "vee",
+        "1"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "01859fc130dc9008",
+      "target": "(++++)",
+      "output": "4+H",
+      "exact": false,
+      "symbols": 6,
+      "groups": 3,
+      "edits": 5,
+      "raw": [
+        "4",
+        "plus",
+        "H"
+      ],
+      "keys": [
+        "4",
+        "plus",
+        "H"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "01f3445177808c3d",
+      "target": "X_{2i}\\epsilon R^{Q}",
+      "output": "x_{2i}\\epsilon\\beta\\mathbb{Q}",
+      "exact": false,
+      "symbols": 6,
+      "groups": 6,
+      "edits": 3,
+      "raw": [
+        "times",
+        "2",
+        "i",
+        "epsilon",
+        "beta",
+        "rationals"
+      ],
+      "keys": [
+        "x",
+        "2",
+        "i",
+        "epsilon",
+        "beta",
+        "rationals"
+      ],
+      "positions": [
+        "base",
+        "sub",
+        "sub",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "015e012d8baa97f3",
+      "target": "\\epsilon,\\delta,K>0",
+      "output": "\\epsilon dK>0",
+      "exact": false,
+      "symbols": 7,
+      "groups": 5,
+      "edits": 3,
+      "raw": [
+        "epsilon",
+        "d",
+        "K",
+        "gt",
+        "0"
+      ],
+      "keys": [
+        "epsilon",
+        "d",
+        "K",
+        "gt",
+        "0"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "01d54b93c127e89c",
+      "target": "F^{0}[f]=f",
+      "output": "F\\pi=f",
+      "exact": false,
+      "symbols": 7,
+      "groups": 4,
+      "edits": 7,
+      "raw": [
+        "F",
+        "pi",
+        "equal",
+        "f"
+      ],
+      "keys": [
+        "F",
+        "pi",
+        "equal",
+        "f"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "02aced0c052805c6",
+      "target": "1/x\\approx1-x",
+      "output": "|/\\kappa\\chi1-x",
+      "exact": false,
+      "symbols": 7,
+      "groups": 7,
+      "edits": 3,
+      "raw": [
+        "vbar",
+        "slash",
+        "kappa",
+        "chi",
+        "1",
+        "minus",
+        "times"
+      ],
+      "keys": [
+        "vbar",
+        "slash",
+        "kappa",
+        "chi",
+        "1",
+        "minus",
+        "x"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "02b7060b95d998eb",
+      "target": "-|I|>I_{0}",
+      "output": ",11>I_{6}",
+      "exact": false,
+      "symbols": 7,
+      "groups": 6,
+      "edits": 5,
+      "raw": [
+        "comma",
+        "1",
+        "1",
+        "gt",
+        "I",
+        "6"
+      ],
+      "keys": [
+        "comma",
+        "1",
+        "1",
+        "gt",
+        "I",
+        "6"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base",
+        "sub"
+      ]
+    },
+    {
+      "id": "00eaf4f2d3d20bb1",
+      "target": "B=ln(-b)",
+      "output": "\\beta=1N\\nu",
+      "exact": false,
+      "symbols": 8,
+      "groups": 5,
+      "edits": 7,
+      "raw": [
+        "beta",
+        "equal",
+        "1",
+        "N",
+        "nu"
+      ],
+      "keys": [
+        "beta",
+        "equal",
+        "1",
+        "N",
+        "nu"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "0017bb5822bcba69",
+      "target": "P=P(C(Z))",
+      "output": "P_{g}\\kappa\\oplus",
+      "exact": false,
+      "symbols": 9,
+      "groups": 4,
+      "edits": 8,
+      "raw": [
+        "P",
+        "g",
+        "kappa",
+        "oplus"
+      ],
+      "keys": [
+        "P",
+        "g",
+        "kappa",
+        "oplus"
+      ],
+      "positions": [
+        "base",
+        "sub",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "00fcddfee1ebfee6",
+      "target": "2sin(x/2)",
+      "output": "2_{5}i_{n}4\\%)",
+      "exact": false,
+      "symbols": 9,
+      "groups": 7,
+      "edits": 10,
+      "raw": [
+        "2",
+        "5",
+        "i",
+        "n",
+        "4",
+        "percent",
+        "rparen"
+      ],
+      "keys": [
+        "2",
+        "5",
+        "i",
+        "n",
+        "4",
+        "percent",
+        "rparen"
+      ],
+      "positions": [
+        "base",
+        "sub",
+        "base",
+        "sub",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "01292cf19c2c9c7c",
+      "target": "u=1+l^{2}+m^{2}",
+      "output": "u=1+\\cong",
+      "exact": false,
+      "symbols": 9,
+      "groups": 5,
+      "edits": 11,
+      "raw": [
+        "u",
+        "equal",
+        "1",
+        "plus",
+        "cong"
+      ],
+      "keys": [
+        "u",
+        "equal",
+        "1",
+        "plus",
+        "cong"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "0199f657babdf636",
+      "target": "\\prod_{p}p/(p-1)",
+      "output": "\\Phi P4.\\eta",
+      "exact": false,
+      "symbols": 9,
+      "groups": 5,
+      "edits": 12,
+      "raw": [
+        "upper_phi",
+        "P",
+        "4",
+        "decimal_point",
+        "eta"
+      ],
+      "keys": [
+        "upper_phi",
+        "P",
+        "4",
+        "decimal_point",
+        "eta"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "01ab618a2350036f",
+      "target": "f_{n}\\rightarrow\\chi_{[1,2)}",
+      "output": "f\\mapsto x[1_{1}\\nu",
+      "exact": false,
+      "symbols": 9,
+      "groups": 7,
+      "edits": 11,
+      "raw": [
+        "f",
+        "mapsto",
+        "chi",
+        "lbrack",
+        "1",
+        "1",
+        "nu"
+      ],
+      "keys": [
+        "f",
+        "mapsto",
+        "x",
+        "lbrack",
+        "1",
+        "1",
+        "nu"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base",
+        "sub",
+        "base"
+      ]
+    },
+    {
+      "id": "01c37bbe7ea55c56",
+      "target": "T+ATT=1+E",
+      "output": "\\prod\\pi=1+\\kappa",
+      "exact": false,
+      "symbols": 9,
+      "groups": 6,
+      "edits": 6,
+      "raw": [
+        "prod",
+        "pi",
+        "equal",
+        "1",
+        "plus",
+        "kappa"
+      ],
+      "keys": [
+        "prod",
+        "pi",
+        "equal",
+        "1",
+        "plus",
+        "kappa"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "02c39c1be9d660b7",
+      "target": "1-4\\pi r^{3}/3V",
+      "output": "|-4rr\\%v",
+      "exact": false,
+      "symbols": 9,
+      "groups": 7,
+      "edits": 9,
+      "raw": [
+        "vbar",
+        "minus",
+        "4",
+        "r",
+        "r",
+        "percent",
+        "v"
+      ],
+      "keys": [
+        "vbar",
+        "minus",
+        "4",
+        "r",
+        "r",
+        "percent",
+        "v"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "02de91b624143438",
+      "target": "y^{2}=x^{3}-n^{2}x",
+      "output": "\\gamma=\\emptyset.r^{qx}",
+      "exact": false,
+      "symbols": 9,
+      "groups": 7,
+      "edits": 15,
+      "raw": [
+        "gamma",
+        "equal",
+        "emptyset",
+        "decimal_point",
+        "r",
+        "q",
+        "X"
+      ],
+      "keys": [
+        "gamma",
+        "equal",
+        "emptyset",
+        "decimal_point",
+        "r",
+        "q",
+        "x"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base",
+        "sup",
+        "sup"
+      ]
+    },
+    {
+      "id": "001083e26028da36",
+      "target": "\\nabla I=(I_{x},I_{y})",
+      "output": "\\nabla I=\\notin H",
+      "exact": false,
+      "symbols": 10,
+      "groups": 5,
+      "edits": 13,
+      "raw": [
+        "nabla",
+        "I",
+        "equal",
+        "notin",
+        "H"
+      ],
+      "keys": [
+        "nabla",
+        "I",
+        "equal",
+        "notin",
+        "H"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "002ae6d5dd4173e4",
+      "target": "x_{1}-x_{2}+x_{0}=0",
+      "output": "\\chi_{q}-x_{2}q\\gamma_{o}=0",
+      "exact": false,
+      "symbols": 10,
+      "groups": 10,
+      "edits": 5,
+      "raw": [
+        "chi",
+        "q",
+        "minus",
+        "X",
+        "2",
+        "q",
+        "gamma",
+        "o",
+        "equal",
+        "0"
+      ],
+      "keys": [
+        "chi",
+        "q",
+        "minus",
+        "x",
+        "2",
+        "q",
+        "gamma",
+        "o",
+        "equal",
+        "0"
+      ],
+      "positions": [
+        "base",
+        "sub",
+        "base",
+        "base",
+        "sub",
+        "base",
+        "base",
+        "sub",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "0083f66ddd05c46c",
+      "target": "m_{i,j}=x^{i}\\cdot x^{j}",
+      "output": "\\%\\alpha.\\kappa",
+      "exact": false,
+      "symbols": 10,
+      "groups": 4,
+      "edits": 19,
+      "raw": [
+        "percent",
+        "alpha",
+        "decimal_point",
+        "kappa"
+      ],
+      "keys": [
+        "percent",
+        "alpha",
+        "decimal_point",
+        "kappa"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    }
+  ]
+}

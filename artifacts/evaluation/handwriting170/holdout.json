@@ -1,0 +1,599 @@
+{
+  "source": "ink80.zip",
+  "split": "holdout",
+  "model": "math170 ensemble",
+  "samples": 20,
+  "exact": 4,
+  "edits": 45,
+  "target_tokens": 136,
+  "rows": [
+    {
+      "id": "e036aa443e4fd15e",
+      "target": "(RR)",
+      "output": "(RR)",
+      "exact": true,
+      "symbols": 4,
+      "groups": 4,
+      "edits": 0,
+      "raw": [
+        "lparen",
+        "R",
+        "R",
+        "rparen"
+      ],
+      "keys": [
+        "lparen",
+        "R",
+        "R",
+        "rparen"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "23f4f2abe25381ab",
+      "target": "y^{n}<xB^{k}",
+      "output": "\\gamma^{n}<xB^{k}",
+      "exact": false,
+      "symbols": 6,
+      "groups": 6,
+      "edits": 1,
+      "raw": [
+        "gamma",
+        "n",
+        "lt",
+        "x",
+        "B",
+        "k"
+      ],
+      "keys": [
+        "gamma",
+        "n",
+        "lt",
+        "x",
+        "B",
+        "k"
+      ],
+      "positions": [
+        "base",
+        "sup",
+        "base",
+        "base",
+        "base",
+        "sup"
+      ]
+    },
+    {
+      "id": "0c7773fa41d7e576",
+      "target": "k=A/m",
+      "output": "\\rho=\\theta/\\sim",
+      "exact": false,
+      "symbols": 5,
+      "groups": 5,
+      "edits": 3,
+      "raw": [
+        "rho",
+        "equal",
+        "theta",
+        "slash",
+        "sim"
+      ],
+      "keys": [
+        "rho",
+        "equal",
+        "theta",
+        "slash",
+        "sim"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "50c48e0a06475596",
+      "target": "q=2r+1",
+      "output": "9=2r+1",
+      "exact": false,
+      "symbols": 6,
+      "groups": 6,
+      "edits": 1,
+      "raw": [
+        "9",
+        "equal",
+        "2",
+        "r",
+        "plus",
+        "1"
+      ],
+      "keys": [
+        "9",
+        "equal",
+        "2",
+        "r",
+        "plus",
+        "1"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "4837bacaccf8975e",
+      "target": "5-8/8^{9}",
+      "output": "5.8\\parallel.",
+      "exact": false,
+      "symbols": 6,
+      "groups": 5,
+      "edits": 7,
+      "raw": [
+        "5",
+        "decimal_point",
+        "8",
+        "parallel",
+        "decimal_point"
+      ],
+      "keys": [
+        "5",
+        "decimal_point",
+        "8",
+        "parallel",
+        "decimal_point"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "461b97d2e3472ee8",
+      "target": "O(n^{3})",
+      "output": "0\\ln^{\\zeta})",
+      "exact": false,
+      "symbols": 5,
+      "groups": 5,
+      "edits": 3,
+      "raw": [
+        "0",
+        "lparen",
+        "n",
+        "zeta",
+        "comma"
+      ],
+      "keys": [
+        "0",
+        "l",
+        "n",
+        "zeta",
+        "rparen"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "sup",
+        "base"
+      ]
+    },
+    {
+      "id": "2ba7339a2f2425a7",
+      "target": "H=0.40",
+      "output": "H=0.40",
+      "exact": true,
+      "symbols": 6,
+      "groups": 6,
+      "edits": 0,
+      "raw": [
+        "H",
+        "equal",
+        "0",
+        "decimal_point",
+        "4",
+        "0"
+      ],
+      "keys": [
+        "H",
+        "equal",
+        "0",
+        "decimal_point",
+        "4",
+        "0"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "237440e07a5a6eea",
+      "target": "t_{2}=0",
+      "output": "+L^{=0}",
+      "exact": false,
+      "symbols": 4,
+      "groups": 4,
+      "edits": 6,
+      "raw": [
+        "plus",
+        "L",
+        "equal",
+        "0"
+      ],
+      "keys": [
+        "plus",
+        "L",
+        "equal",
+        "0"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "sup",
+        "sup"
+      ]
+    },
+    {
+      "id": "f055317214133e85",
+      "target": "A^{1}=A",
+      "output": "A^{l}=A",
+      "exact": false,
+      "symbols": 4,
+      "groups": 4,
+      "edits": 1,
+      "raw": [
+        "A",
+        "l",
+        "equal",
+        "A"
+      ],
+      "keys": [
+        "A",
+        "l",
+        "equal",
+        "A"
+      ],
+      "positions": [
+        "base",
+        "sup",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "c45aa3cbf15d8593",
+      "target": "a_{1}=320",
+      "output": "u_{0}=320",
+      "exact": false,
+      "symbols": 6,
+      "groups": 6,
+      "edits": 2,
+      "raw": [
+        "u",
+        "0",
+        "equal",
+        "3",
+        "2",
+        "0"
+      ],
+      "keys": [
+        "u",
+        "0",
+        "equal",
+        "3",
+        "2",
+        "0"
+      ],
+      "positions": [
+        "base",
+        "sub",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "1e23951efd1c093f",
+      "target": "x_{s}=1",
+      "output": "x_{s}=1",
+      "exact": true,
+      "symbols": 4,
+      "groups": 4,
+      "edits": 0,
+      "raw": [
+        "times",
+        "s",
+        "equal",
+        "1"
+      ],
+      "keys": [
+        "x",
+        "s",
+        "equal",
+        "1"
+      ],
+      "positions": [
+        "base",
+        "sub",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "d2769dd371a7da98",
+      "target": "Z=X_{1}X_{2}",
+      "output": "2=x_{\\parallel}x_{t}",
+      "exact": false,
+      "symbols": 6,
+      "groups": 6,
+      "edits": 5,
+      "raw": [
+        "2",
+        "equal",
+        "times",
+        "parallel",
+        "times",
+        "t"
+      ],
+      "keys": [
+        "2",
+        "equal",
+        "x",
+        "parallel",
+        "x",
+        "t"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "sub",
+        "base",
+        "sub"
+      ]
+    },
+    {
+      "id": "830bbf737e040a69",
+      "target": "1+G(s)",
+      "output": "|+G(S)",
+      "exact": false,
+      "symbols": 6,
+      "groups": 6,
+      "edits": 2,
+      "raw": [
+        "vbar",
+        "plus",
+        "G",
+        "lparen",
+        "S",
+        "rparen"
+      ],
+      "keys": [
+        "vbar",
+        "plus",
+        "G",
+        "lparen",
+        "S",
+        "rparen"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "0cc2e97f3b1ec89c",
+      "target": "dS_{w}",
+      "output": "dS_{u}",
+      "exact": false,
+      "symbols": 3,
+      "groups": 3,
+      "edits": 1,
+      "raw": [
+        "d",
+        "S",
+        "u"
+      ],
+      "keys": [
+        "d",
+        "S",
+        "u"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "sub"
+      ]
+    },
+    {
+      "id": "3f964961cb0219ab",
+      "target": "ba=ab",
+      "output": "b_{a}=ab",
+      "exact": false,
+      "symbols": 5,
+      "groups": 5,
+      "edits": 3,
+      "raw": [
+        "b",
+        "a",
+        "equal",
+        "a",
+        "b"
+      ],
+      "keys": [
+        "b",
+        "a",
+        "equal",
+        "a",
+        "b"
+      ],
+      "positions": [
+        "base",
+        "sub",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "4654c2d3baf36520",
+      "target": "n<i",
+      "output": "\\kappa<\\iota.",
+      "exact": false,
+      "symbols": 3,
+      "groups": 4,
+      "edits": 3,
+      "raw": [
+        "kappa",
+        "lt",
+        "iota",
+        "decimal_point"
+      ],
+      "keys": [
+        "kappa",
+        "lt",
+        "iota",
+        "decimal_point"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "a47ad128129dd0c4",
+      "target": "Y(z)",
+      "output": "\\setminus\\Gamma(t)",
+      "exact": false,
+      "symbols": 4,
+      "groups": 5,
+      "edits": 3,
+      "raw": [
+        "setminus",
+        "upper_gamma",
+        "lparen",
+        "t",
+        "rparen"
+      ],
+      "keys": [
+        "setminus",
+        "upper_gamma",
+        "lparen",
+        "t",
+        "rparen"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "d4d34faa14d7a884",
+      "target": "g(p)",
+      "output": "\\rho(P)",
+      "exact": false,
+      "symbols": 4,
+      "groups": 4,
+      "edits": 2,
+      "raw": [
+        "rho",
+        "iota",
+        "P",
+        "rparen"
+      ],
+      "keys": [
+        "rho",
+        "lparen",
+        "P",
+        "rparen"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "c747bca5180846db",
+      "target": "sw_{i}=1",
+      "output": "5\\omega_{i}=1",
+      "exact": false,
+      "symbols": 5,
+      "groups": 5,
+      "edits": 2,
+      "raw": [
+        "5",
+        "omega",
+        "i",
+        "equal",
+        "1"
+      ],
+      "keys": [
+        "5",
+        "omega",
+        "i",
+        "equal",
+        "1"
+      ],
+      "positions": [
+        "base",
+        "base",
+        "sub",
+        "base",
+        "base"
+      ]
+    },
+    {
+      "id": "3c515b9a3ef9e43b",
+      "target": "cos^{2}z",
+      "output": "\\cos^{2}z",
+      "exact": true,
+      "symbols": 5,
+      "groups": 3,
+      "edits": 0,
+      "raw": [
+        "cos",
+        "2",
+        "z"
+      ],
+      "keys": [
+        "cos",
+        "2",
+        "z"
+      ],
+      "positions": [
+        "base",
+        "sup",
+        "base"
+      ]
+    }
+  ]
+}

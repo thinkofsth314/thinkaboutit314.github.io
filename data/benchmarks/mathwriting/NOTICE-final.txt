@@ -1,0 +1,7 @@
+MathWriting 2024, Google LLC.
+https://github.com/google-research/google-research/tree/master/mathwriting
+https://storage.googleapis.com/mathwriting_data/mathwriting-2024.tgz
+CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+Unmodified human InkML records from the original train split were selected and
+regrouped for local development and blind evaluation. Original IDs are retained.
+No writer-independent split is claimed. See scripts/prepare_final.py for selection.

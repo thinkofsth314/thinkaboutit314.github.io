@@ -1,0 +1,37 @@
+<section class="mx" aria-label="数学表达式工作台">
+  <div class="mx-head"><div><h2>数学表达式工作台</h2><p>从左到右书写，符号之间留空隙。上标写在右上方，下标写在右下方。</p></div>
+    <div class="mx-row"><button data-do="lnx">试写　ln x</button><button data-do="exp">试写　eˣ</button><button data-do="exp2">试写　e²ˣ</button>
+    <button data-do="sample">试写　x² + 2x + 1</button></div>
+  </div>
+  <div class="mx-paper"><canvas width="1100" height="300" aria-label="在此书写一行数学表达式"></canvas></div>
+  <div class="mx-row">
+    <button class="mx-primary" data-do="line">识别整行</button>
+    <button data-do="one">加入为一个符号</button>
+    <button data-do="undo">撤销</button>
+    <button data-do="clear">清空</button>
+    <label class="mx-model">识别方案 <select data-ui="model"></select></label>
+  </div>
+  <div class="mx-tip" role="status" aria-live="polite"></div>
+  <div class="mx-result">
+    <div class="mx-out">
+      <div class="mx-kicker">公式预览 <span data-ui="count"></span></div>
+      <div class="mx-math"></div>
+      <div class="mx-seq" aria-label="点击符号编辑"></div>
+      <div class="mx-tex"><input aria-label="LaTeX 代码" placeholder="LaTeX" readonly><button data-do="copy">复制 LaTeX</button></div>
+    </div>
+    <div class="mx-edit">
+      <div class="mx-kicker">校对符号 <span data-ui="index"></span></div>
+      <div class="mx-top"></div>
+      <div class="mx-fields">
+        <label>符号<select data-ui="choice"></select></label>
+        <label>位置<select data-ui="role"><option value="auto">自动判断</option><option value="base">正文</option><option value="sup">上标</option><option value="sub">下标</option></select></label>
+      </div>
+      <div class="mx-hot" aria-label="常用替换"></div>
+      <button data-do="delete">删除选中符号</button>
+    </div>
+  </div>
+  <details><summary>书写和修改方法</summary>
+  <p>① 分开写一行，点「识别整行」。等号的两横要上下对齐。若符号相邻或上下重叠，请每写完一个就点「加入为一个符号」，再在原画板继续。已加入的笔画变为蓝色。</p>
+  <p>② 点预览下的任意符号，选择候选或在下拉框内改正。上下标跟在前一个正文符号之后，支持连续多位数字。撤销可以恢复清空前的内容。</p>
+  <p>③ 165 / 170 类版可以整词加入 sin、cos、tan、log、lim，也能分字母写 ln。函数后的 &lt; 和 x 得分接近时，系统会参考前文。点选该格可改回原候选，手动选择优先。<br>④ 支持单行和一层上下标。暂不解析分式、根号覆盖范围或多行公式。候选百分比来自图像分类，位置由空间模型单独判断。</p></details>
+</section>

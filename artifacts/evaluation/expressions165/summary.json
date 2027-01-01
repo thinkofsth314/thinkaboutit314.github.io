@@ -1,0 +1,30 @@
+{
+  "source": "math165 validation images; synthetic geometry; known boxes",
+  "samples": 200,
+  "by_template": {
+    "2x+3=5": 8,
+    "x^{2}+2x+1": 8,
+    "3x^{2}-5y=7": 8,
+    "\\pi x^{2}": 10,
+    "x_{1}+y_{2}": 8,
+    "\\alpha x^{2}+\\beta x+1": 7,
+    "x_{1}^{2}+3": 8,
+    "2\\times3=6": 9,
+    "x\\in\\mathbb{R}": 5,
+    "x^{12}-1": 8,
+    "e^{x}": 10,
+    "e^{2x}": 8,
+    "e^{i\\pi}+1=0": 4,
+    "f(x)": 6,
+    "ax^{2}+bx+c": 5,
+    "\\int xdx": 7,
+    "\\sin x": 9,
+    "\\cos x": 10,
+    "\\log_{2}x": 9,
+    "x_{n}": 9
+  },
+  "symbols": 920,
+  "key_hits": 870,
+  "role_hits": 908,
+  "exact": 156
+}

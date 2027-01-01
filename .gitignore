@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Raw third-party datasets and archives are downloaded, not committed.
+data/raw/
+# Generated cases and local screenshots can contain personal handwriting/traces.
+artifacts/test_runs/*
+!artifacts/test_runs/.gitkeep
+artifacts/handdrawn_test/*.csv
+local-inputs/
+artifacts/local-check/
+artifacts/static-local/
+data/processed/**/*.npz
+.env
+.env.*
+venv/
