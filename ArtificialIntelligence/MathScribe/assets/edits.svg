@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" width="900" height="210" role="img" aria-labelledby="chartTitle chartDesc">
+<title id="chartTitle">100 条新题的最少修改步数</title><desc id="chartDesc">整行正确 41 条，一步 21 条，两步 16 条，三步及以上 22 条。</desc>
+<rect width="900" height="210" rx="12" fill="#f1f6f6"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="21" fill="#1d3542">
+<text x="185" y="40" text-anchor="end">整行正确</text>
+<rect x="209" y="18" width="590" height="28" rx="4" fill="#dce6e8"/>
+<rect x="209" y="18" width="483.8" height="28" rx="4" fill="#086a68"/>
+<text x="868" y="40" text-anchor="end" font-weight="bold">41 条</text>
+<text x="185" y="86" text-anchor="end">相差一步</text>
+<rect x="209" y="64" width="590" height="28" rx="4" fill="#dce6e8"/>
+<rect x="209" y="64" width="247.8" height="28" rx="4" fill="#3c668b"/>
+<text x="868" y="86" text-anchor="end" font-weight="bold">21 条</text>
+<text x="185" y="132" text-anchor="end">相差两步</text>
+<rect x="209" y="110" width="590" height="28" rx="4" fill="#dce6e8"/>
+<rect x="209" y="110" width="188.8" height="28" rx="4" fill="#3c668b"/>
+<text x="868" y="132" text-anchor="end" font-weight="bold">16 条</text>
+<text x="185" y="178" text-anchor="end">相差三步及以上</text>
+<rect x="209" y="156" width="590" height="28" rx="4" fill="#dce6e8"/>
+<rect x="209" y="156" width="259.6" height="28" rx="4" fill="#3c668b"/>
+<text x="868" y="178" text-anchor="end" font-weight="bold">22 条</text>
+</g></svg>

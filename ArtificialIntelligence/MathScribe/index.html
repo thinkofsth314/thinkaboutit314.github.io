@@ -1,0 +1,158 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数迹 MathScribe｜手写数学表达式识别与校对</title>
+<style>
+:root{--text:#1a3241;--accent:#05685f;--rule:#c4d5d5;--pale:#eff6f5;--muted:#496174;--ink:#122e42}
+*{box-sizing:border-box}
+html{background:#edf2f3;color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+body{margin:0}
+nav{background:#123445;color:white;position:sticky;top:0;z-index:10;padding:12px 16px;border-bottom:1px solid #355061}
+.tools{max-width:950px;margin:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:bold 21px Georgia,serif;letter-spacing:.15px;margin-right:auto}
+nav a,button{font:inherit;font-size:14px;border:1px solid #83a2b2;background:transparent;border-radius:6px;padding:8px 12px;line-height:20px;color:white;cursor:pointer;text-decoration:none}
+nav a:hover,button:hover{background:#2d5367}
+#print{background:#d1f4ec;color:#0c443f;border-color:#d1f4ec;font-weight:700}
+#hint{max-width:950px;margin:8px auto 0;color:#d0eee9;font-size:13px}
+#hint:empty{display:none}
+.sheet{display:flex;flex-direction:column;background:#fff;width:210mm;min-height:296.4mm;padding:12mm 18mm 10mm;margin:22px auto;box-shadow:0 3px 18px #27374420;break-after:page}
+.sheet:last-child{break-after:auto}
+.head,.foot{font-size:9pt;line-height:1.35;display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:var(--muted);font-variant-numeric:tabular-nums}
+.head{padding-bottom:2.7mm;border-bottom:1.8px solid #258075;margin-bottom:5mm}
+.head b{font:700 11.5pt Georgia,serif;letter-spacing:.3pt;color:var(--accent)}
+.foot{padding-top:2.7mm;border-top:1px solid var(--rule);margin-top:auto}
+.foot b{color:var(--accent);font-size:10pt}
+article{font-size:11pt;line-height:1.69;display:flow-root;padding-bottom:2mm;overflow-wrap:anywhere;word-break:normal;line-break:strict}
+h1,h2,h3{color:var(--ink);line-height:1.32;break-after:avoid}
+h1{font-size:26pt;margin:0 0 1.5mm;font-family:Georgia,"Microsoft YaHei","PingFang SC",sans-serif;color:#095e58}
+h2{font-size:19pt;margin:0 0 4mm}
+h1+h2{font-size:16pt;margin-bottom:3mm}
+h3{font-size:13.1pt;margin:4.3mm 0 1.8mm;color:var(--accent)}
+p,ul{margin:0 0 2.55mm}
+li{margin:0 0 2.6mm}
+ul{padding-left:1.25em}
+li::marker{color:var(--accent)}
+strong{font-weight:700;color:#0b4a4b}
+a{color:#056454;text-decoration:underline;text-underline-offset:2px}
+code{font:0.96em "Cascadia Mono",Consolas,"Microsoft YaHei",monospace;color:#15496d;background:#eff4f8;padding:0 .15em;border-radius:2px}
+pre{background:#eef4f6;padding:2.5mm 3mm;margin:2mm 0 3mm;font:9.6pt/1.52 Consolas,monospace;border-left:3px solid #458c83;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:10.25pt;line-height:1.46;margin:3.2mm 0 2.3mm;font-variant-numeric:tabular-nums;break-inside:avoid}
+th,td{padding:1.85mm 2.1mm;text-align:left;border-bottom:1px solid #c8d8da}
+th{background:#e2f0ee;color:#144f50;border-top:1.5px solid #238376;font-weight:700}
+tr:nth-child(even) td{background:#f5f8fa}
+p:has(>em:only-child){margin:1.3mm 0 3mm;font-size:9.35pt;color:var(--muted);line-height:1.55}
+em{font-style:normal}
+p:has(>img){display:flex;justify-content:center;align-items:center;gap:2.5mm;margin:3mm 0 1.8mm;line-height:1}
+img{width:100%;height:auto;display:block;min-width:0;max-width:100%}
+p:has(>img+img) img{width:calc(50% - 1.25mm)}
+.s1 p:has(>img) img{width:74%}
+.s2 p:has(>img) img{width:66%}
+.s1 h2+p{border-left:3px solid #228374;background:var(--pale);padding:2.7mm 3.5mm;font-size:10.7pt}
+.s3 article,.s4 article,.s8 article,.s9 article{font-size:10.8pt;line-height:1.65}
+.s4 p:has(img){float:left;width:43%;margin:0 4mm 1mm 0}
+.s4 p:has(img)+p{padding-top:2mm}
+.s4 p:has(img)~p{display:flow-root}
+.s5 p:has(img){margin-top:3mm}
+.s5 article{line-height:1.63}
+.s6 tr:last-child td{background:#e6f3f0}
+.s7 p:has(img){margin:4mm 0 2mm}
+.s8 article{font-size:10.5pt;line-height:1.55}
+.s8 article h3{margin:3mm 0 1.6mm}
+.s8 table th:nth-child(3){width:48%}
+.s8 table{font-size:10pt;line-height:1.43}
+.s8 table th:nth-child(1){width:14%}
+.s8 table th:nth-child(2){width:22%}
+.s8 article pre,.s8 article p{margin-bottom:2mm}
+.s8 table td{padding-top:2.6mm;padding-bottom:2.6mm}
+.s9 li,.s9 article>p{margin-bottom:3.1mm}
+.s9 article>p{padding-left:0}
+.working [contenteditable]{outline:1px dashed #94b9b0;outline-offset:1px;cursor:text}
+.working [contenteditable]:focus{background:#f6fbee;outline:2px solid #147568}
+@media screen and (max-width:815px){
+  .sheet{width:calc(100% - 16px);margin:10px auto;min-height:auto;padding:5vw 4.5vw}
+  .brand{display:none}nav{position:static;padding:10px}.tools{gap:6px}
+  nav a,button{font-size:12px;padding:5px 8px}
+  article{font-size:15px;line-height:1.7}
+  h2{font-size:22px}h1{font-size:30px}h3{font-size:17px}
+  table{font-size:12px;display:block;overflow-x:auto}td,th{white-space:nowrap;padding:5px 7px}
+  .s1 p:has(img) img,.s2 p:has(img) img{width:100%}
+  .s4 p:has(img){float:none;width:85%;margin:auto}
+  .head,.foot{font-size:11px}
+  .foot{margin-top:8px}
+  .s5 p:has(img){display:block}.s5 p:has(img) img{width:100%;margin:8px auto}
+}
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  nav{display:none}.sheet{margin:0;box-shadow:none}
+  .working [contenteditable]{outline:none!important;background:none!important}
+  a{color:#07584f}
+  p{orphans:2;widows:2}
+}
+</style>
+</head>
+<body>
+<nav aria-label="报告工具"><div class="tools">
+<span class="brand">MathScribe</span>
+<a href="https://github.com/thinkofsth314/thinkaboutit314.github.io/edit/main/ArtificialIntelligence/MathScribe/README.md" target="_blank" rel="noopener">编辑 Markdown</a>
+<button type="button" id="edit">本地修改</button>
+<button type="button" id="save">保存副本</button>
+<button type="button" id="print">打印 / 存为 PDF</button>
+</div><div id="hint" role="status"></div></nav>
+<main>
+{% capture source %}{% include_relative README.md %}{% endcapture %}
+{% assign sheets = source | split: '<!-- page -->' %}
+{% for sheet in sheets %}
+<section class="sheet s{{ forloop.index }}">
+<header class="head"><b>MathScribe</b><span>人工智能导论　/　课程项目报告</span></header>
+<article>{{ sheet | markdownify }}</article>
+<footer class="foot"><span>数迹　/　手写数学表达式识别与校对</span><b>{% if forloop.index <= 7 %}正文{% else %}附录{% endif %}　{{ forloop.index }} / {{ forloop.length }}</b></footer>
+</section>
+{% endfor %}
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const editable=Array.from(document.querySelectorAll('article h1,article h2,article h3,article p:not(:has(img)),article td,article li'));
+let editing=false;
+function mode(on){
+ editing=on;
+ for(const node of editable){
+   if(on)node.setAttribute('contenteditable','true');else node.removeAttribute('contenteditable');
+ }
+ document.body.classList.toggle('working',on);
+ byId('edit').textContent=on?'完成修改':'本地修改';
+ byId('hint').textContent=on?'修改只在当前页面生效。请在此填写成员信息，保存副本后再关闭。请勿将学号写入公开仓库。':'';
+}
+byId('edit').onclick=()=>mode(!editing);
+document.addEventListener('paste',e=>{
+ if(editing&&e.target.isContentEditable){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}
+});
+byId('print').onclick=()=>{mode(false);window.print()};
+byId('save').onclick=async()=>{
+ mode(false);
+ try{
+   const copy=document.documentElement.cloneNode(true);
+   for(const img of copy.querySelectorAll('img')){
+      const src=img.getAttribute('src');
+      if(src.startsWith('data:'))continue;
+      const u=new URL(src,document.baseURI);
+      if(u.origin!==location.origin)throw Error('External image');
+      const r=await fetch(u);if(!r.ok)throw Error('Image');
+      const blob=await r.blob();
+      img.src=await new Promise((ok,fail)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=fail;reader.readAsDataURL(blob)});
+   }
+   const data=new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'});
+   const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download='数迹-MathScribe-课程报告.html';a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+   byId('hint').textContent='已生成离线 HTML 副本。用浏览器打开可继续修改或另存为 PDF。';
+ }catch(e){byId('hint').textContent='副本未能保存。请先用打印功能保存 PDF，再检查图片是否加载完整。'}
+};
+</script>
+</body>
+</html>
