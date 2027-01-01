@@ -1,0 +1,7 @@
+MathWriting 2024, Google LLC. CC BY-NC-SA 4.0.
+https://github.com/google-research/google-research/tree/master/mathwriting
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+The 160 original human InkML files are regrouped without changing their content.
+Original split: train. Local split: 60 validation and 100 held-out short expressions.
+Excluded from fine-tuning by original formula ID, exact normalized label, and the parent
+IDs of Google-provided symbol samples. Writer identities are not published.

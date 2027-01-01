@@ -1,0 +1,68 @@
+key,glyph,zh,en,group,latex
+partial,∂,偏导号,partial,analysis,\partial
+infinity,∞,无穷,infinity,analysis,\infty
+nabla,∇,微分算子,nabla,analysis,\nabla
+oint,∮,闭合曲线积分,contour integral,analysis,\oint
+prod,∏,连乘,product,analysis,\prod
+alpha,α,阿尔法,alpha,greek,\alpha
+beta,β,贝塔,beta,greek,\beta
+gamma,γ,伽马,gamma,greek,\gamma
+delta,δ,德尔塔,delta,greek,\delta
+epsilon,ε,艾普西龙,epsilon,greek,\epsilon \varepsilon
+zeta,ζ,泽塔,zeta,greek,\zeta
+eta,η,伊塔,eta,greek,\eta
+theta,θ,西塔,theta,greek,\theta \vartheta
+kappa,κ,卡帕,kappa,greek,\kappa \varkappa
+lambda,λ,拉姆达,lambda,greek,\lambda
+mu,μ,缪,mu,greek,\mu
+xi,ξ,克西,xi,greek,\xi
+rho,ρ,柔,rho,greek,\rho \varrho
+sigma,σ,西格玛,sigma,greek,\sigma
+tau,τ,陶,tau,greek,\tau
+phi,φ,斐,phi,greek,\phi \varphi
+psi,ψ,普西,psi,greek,\psi
+omega,ω,欧米伽,omega,greek,\omega
+upper_gamma,Γ,大写伽马,capital gamma,greek,\Gamma
+upper_delta,Δ,大写德尔塔,capital delta,greek,\Delta
+upper_phi,Φ,大写斐,capital phi,greek,\Phi
+upper_omega,Ω,大写欧米伽,capital omega,greek,\Omega
+naturals,ℕ,自然数集,natural numbers,sets,\mathds{N} \mathbb{N}
+integers,ℤ,整数集,integers,sets,\mathds{Z} \mathbb{Z}
+rationals,ℚ,有理数集,rationals,sets,\mathds{Q} \mathbb{Q}
+reals,ℝ,实数集,reals,sets,\mathds{R} \mathbb{R}
+complex,ℂ,复数集,complex numbers,sets,\mathds{C}
+in,∈,属于,element of,sets,\in
+notin,∉,不属于,not an element of,sets,\notin
+subset,⊂,包含于,subset,sets,\subset
+subseteq,⊆,包含于或等于,subset or equal,sets,\subseteq
+supset,⊃,包含,superset,sets,\supset
+supseteq,⊇,包含或等于,superset or equal,sets,\supseteq
+cup,∪,并集,union,sets,\cup
+cap,∩,交集,intersection,sets,\cap
+emptyset,∅,空集,empty set,sets,\emptyset \varnothing
+forall,∀,任意,for all,logic,\forall
+exists,∃,存在,exists,logic,\exists
+neg,¬,否定,negation,logic,\neg
+wedge,∧,合取,and,logic,\wedge
+vee,∨,析取,or,logic,\vee
+to,→,趋向或映射,right arrow,logic,\rightarrow \longrightarrow
+implies,⇒,推出,implies,logic,\Rightarrow \Longrightarrow
+iff,⇔,当且仅当,if and only if,logic,\Leftrightarrow \Longleftrightarrow
+mapsto,↦,映到,maps to,logic,\mapsto \longmapsto
+leftright,↔,双向箭头,left-right arrow,logic,\leftrightarrow
+lt,<,小于,less than,relation,<
+gt,>,大于,greater than,relation,>
+leq,≤,小于等于,less than or equal,relation,\leq \leqslant
+geq,≥,大于等于,greater than or equal,relation,\geq \geqslant
+neq,≠,不等于,not equal,relation,\neq
+approx,≈,约等于,approximately equal,relation,\approx
+equiv,≡,恒等或同余,equivalent,relation,\equiv
+sim,∼,相似或渐近,similar,relation,\sim
+propto,∝,正比于,proportional,relation,\propto
+perp,⊥,垂直,perpendicular,relation,\perp
+parallel,∥,平行,parallel,relation,\parallel
+pm,±,正负,plus or minus,operation,\pm
+oplus,⊕,直和,direct sum,operation,\oplus
+otimes,⊗,张量积,tensor product,operation,\otimes
+therefore,∴,所以,therefore,logic,\therefore
+because,∵,因为,because,logic,\because

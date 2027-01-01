@@ -1,0 +1,27 @@
+key,glyph,zh,en,group,latex,hasy,xai
+lparen,(,左圆括号,left parenthesis,delimiter,(,,(
+rparen,),右圆括号,right parenthesis,delimiter,),,)
+lbrack,[,左方括号,left bracket,delimiter,[,[,
+rbrack,],右方括号,right bracket,delimiter,],],
+lbrace,{,左花括号,left brace,delimiter,\{,\{,
+rbrace,},右花括号,right brace,delimiter,\},\},
+vbar,|,竖线,vertical line,delimiter,|,|,
+slash,/,斜杠,slash,operation,/,/,
+comma,",",逗号,comma,punctuation,",",,","
+factorial,!,阶乘,factorial,operation,!,,!
+prime,′,撇号,prime,punctuation,',\prime,
+percent,%,百分号,percent,operation,\%,\%,
+compose,∘,复合,circle,operation,\circ,\circ,
+cdot,⋅,点乘,dot product,operation,\cdot,\cdot,
+dots,…,省略号,ellipsis,punctuation,\ldots,\dots \dotsc,
+leftarrow,←,左箭头,left arrow,logic,\leftarrow,\leftarrow,
+angle,∠,角,angle,geometry,\angle,\angle,
+setminus,∖,差集,set difference,sets,\setminus,\setminus,
+nu,ν,纽,nu,greek,\nu,\nu,
+chi,χ,卡方字母,chi,greek,\chi,\chi,
+iota,ι,约塔,iota,greek,\iota,\iota,
+sin,sin,正弦,sine,function,\sin,,sin
+cos,cos,余弦,cosine,function,\cos,,cos
+tan,tan,正切,tangent,function,\tan,,tan
+log,log,对数,logarithm,function,\log,,log
+lim,lim,极限,limit,function,\lim,,lim

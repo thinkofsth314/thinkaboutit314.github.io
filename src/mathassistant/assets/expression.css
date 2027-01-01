@@ -1,0 +1,45 @@
+.mx{font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;background:#fffdf8;border:1px solid #ddd6c8;border-radius:20px;padding:clamp(12px,2vw,26px);color:#11213b;box-shadow:0 10px 30px #16263d0a}
+.mx *{box-sizing:border-box}
+.mx .mx-head,.mx .mx-row,.mx .mx-tex,.mx .mx-fields,.mx .mx-top,.mx .mx-seq{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.mx .mx-head{justify-content:space-between;gap:12px;margin:0 0 16px}
+.mx h2{font-weight:720;font-size:22px;margin:0 0 4px;color:#11213b}
+.mx p,.mx .mx-tip{font-size:14px;color:#566279;margin:0}
+.mx button,.mx select,.mx input{font:inherit;color:#1c3156;background:#fff;border:1px solid #d3dbe6;border-radius:10px;padding:9px 14px;min-height:41px;line-height:1.45}
+.mx select,.mx button,.mx summary{cursor:pointer}
+.mx button{font-weight:600}
+.mx button:enabled:hover,.mx button.current{border-color:#2457d6;color:#193eaa;background:#edf3ff}
+.mx button.mx-primary,.mx button.mx-primary:enabled:hover{background:#2457d6;color:white;border-color:#2457d6;padding-inline:25px}
+.mx button.mx-primary:enabled:hover{background:#193eaa}
+.mx button:disabled,.mx select:disabled{opacity:.52;cursor:default}
+.mx .mx-paper{border:1px solid #ccd5e1;border-radius:14px;overflow:auto;margin-bottom:14px;background:#fff}
+.mx canvas{display:block;touch-action:none;cursor:crosshair;width:100%;min-width:610px;height:auto;user-select:none}
+.mx .mx-model{margin-left:auto;color:#566279;font-size:14px}
+.mx .mx-tip{margin:10px 0 16px;min-height:23px;color:#38614f}
+.mx .mx-tip.bad{color:#b33025}
+.mx .mx-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(332px,35%);border:1px solid #dfddd3;border-radius:14px;overflow:hidden}
+.mx .mx-out,.mx .mx-edit{background:white;padding:18px;min-width:0}
+.mx .mx-edit{background:#f5f7fc;border-left:1px solid #dee3ee}
+.mx .mx-kicker{font-size:14px;color:#193657;font-weight:700}
+.mx .mx-kicker span{color:#647083;margin-left:6px;font-weight:400}
+.mx .mx-math{display:flex;align-items:center;min-height:95px;overflow-x:auto;font-size:17px;color:#637792;padding:14px 0}
+.mx .mx-math math{margin:auto;color:#11213b;font:36px "Cambria Math","STIX Two Math",math}
+.mx .mx-seq{gap:5px;justify-content:center;margin-bottom:15px}
+.mx .mx-seq button{font:22px "Cambria Math",serif;min-width:40px;padding:6px 8px}
+.mx .mx-seq button small{font:11px "Segoe UI",sans-serif;vertical-align:top;margin-left:3px}
+.mx .mx-tex{flex-wrap:nowrap}
+.mx .mx-tex input{flex:1;min-width:0;background:#f7f9fc;font:15px Consolas,monospace}
+.mx .mx-top{margin:12px 0;gap:6px;min-height:59px;color:#637792;font-size:14px}
+.mx .mx-top button{flex:1;min-width:58px;padding:4px;font:24px "Cambria Math",serif}
+.mx .mx-top small{display:block;font:12px "Segoe UI",sans-serif;color:#586c8b}
+.mx .mx-fields{margin-bottom:15px}
+.mx .mx-fields label{flex:1;min-width:110px;font-size:13px;color:#536280}
+.mx .mx-fields select{display:block;margin-top:4px;font-size:14px;padding:8px 5px;width:100%}
+.mx [data-do=delete]{font-size:13px;color:#9b3728;padding:6px 12px;min-height:34px}
+.mx details{margin-top:16px;color:#546581;font-size:14px}
+.mx details p{margin:6px 0}
+@media(max-width:850px){.mx .mx-result{grid-template-columns:1fr}.mx .mx-model{margin-left:0}.mx .mx-edit{border-left:0;border-top:1px solid #dee3ee}.mx .mx-out,.mx .mx-edit{padding:12px}.mx button{font-size:14px;padding:8px 10px}}
+.mx .mx-hot{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.mx .mx-hot:empty,.mx button[hidden]{display:none}
+.mx .mx-hot button{font:19px 'Cambria Math', serif;padding:3px 7px;min-height:31px;min-width:28px}
+.mx .mx-seq button{white-space:nowrap}
+

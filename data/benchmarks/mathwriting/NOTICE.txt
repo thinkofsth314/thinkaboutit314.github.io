@@ -1,0 +1,13 @@
+MathWriting 2024 | Google LLC
+https://github.com/google-research/google-research/tree/master/mathwriting
+https://storage.googleapis.com/mathwriting_data/mathwriting-2024.tgz
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+80 unmodified, human-written InkML records selected and regrouped for non-commercial coursework.
+short = 20 development examples from the original train split.
+holdout = 20 initial evaluation examples used for error analysis, from the original train split.
+final = 20 additional held-out examples for evaluation, from the original train split.
+None of these 80 samples were used for training. InkCNN uses a separate set of
+MathWriting ink samples (see NOTICE-ink.txt). The three original models do not.
+test = 20 entries from the official excerpt's test split.
+Original sample IDs, split tags and labels are preserved. No other project data or models included.

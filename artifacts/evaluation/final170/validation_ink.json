@@ -1,0 +1,1224 @@
+{
+  "split": "validation",
+  "model": "ink",
+  "n": 60,
+  "exact": 24,
+  "edits": 112,
+  "rows": [
+    {
+      "id": "0641c5d0216ea898",
+      "target": "(-3)^{2}",
+      "output": "(-3)^{2}",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "lparen",
+        "minus",
+        "3",
+        "rparen",
+        "2"
+      ],
+      "chosen": [
+        "lparen",
+        "minus",
+        "3",
+        "rparen",
+        "2"
+      ]
+    },
+    {
+      "id": "413265ff6b1e84f2",
+      "target": "y_{g}-y_{f}",
+      "output": "\\%-Y_{f}",
+      "exact": false,
+      "edits": 6,
+      "raw": [
+        "percent",
+        "minus",
+        "Y",
+        "f"
+      ],
+      "chosen": [
+        "percent",
+        "minus",
+        "Y",
+        "f"
+      ]
+    },
+    {
+      "id": "716901d9dc4f08df",
+      "target": "pV^{n}",
+      "output": "p^{Vn}",
+      "exact": false,
+      "edits": 2,
+      "raw": [
+        "p",
+        "V",
+        "n"
+      ],
+      "chosen": [
+        "p",
+        "V",
+        "n"
+      ]
+    },
+    {
+      "id": "24d9c37a47496bd3",
+      "target": "f(x)=2",
+      "output": "f(x)=2",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "f",
+        "lparen",
+        "x",
+        "rparen",
+        "equal",
+        "2"
+      ],
+      "chosen": [
+        "f",
+        "lparen",
+        "x",
+        "rparen",
+        "equal",
+        "2"
+      ]
+    },
+    {
+      "id": "4593770e003bb099",
+      "target": "1/(k_{2})",
+      "output": "1/(|<2)",
+      "exact": false,
+      "edits": 4,
+      "raw": [
+        "1",
+        "slash",
+        "lparen",
+        "vbar",
+        "lt",
+        "2",
+        "rparen"
+      ],
+      "chosen": [
+        "1",
+        "slash",
+        "lparen",
+        "vbar",
+        "lt",
+        "2",
+        "rparen"
+      ]
+    },
+    {
+      "id": "1f098b2fd6b514da",
+      "target": "x=lgn",
+      "output": "x=1_{gn}",
+      "exact": false,
+      "edits": 4,
+      "raw": [
+        "x",
+        "equal",
+        "1",
+        "g",
+        "n"
+      ],
+      "chosen": [
+        "x",
+        "equal",
+        "1",
+        "g",
+        "n"
+      ]
+    },
+    {
+      "id": "96c0e6aa8b614c0d",
+      "target": "U=S+E_{s}",
+      "output": "\\cup=S+E_{s}",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "cup",
+        "equal",
+        "S",
+        "plus",
+        "E",
+        "s"
+      ],
+      "chosen": [
+        "cup",
+        "equal",
+        "S",
+        "plus",
+        "E",
+        "s"
+      ]
+    },
+    {
+      "id": "40ba8e2387473e09",
+      "target": "GH^{T}=0",
+      "output": "GH^{T}=\\emptyset",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "G",
+        "H",
+        "T",
+        "equal",
+        "emptyset"
+      ],
+      "chosen": [
+        "G",
+        "H",
+        "T",
+        "equal",
+        "emptyset"
+      ]
+    },
+    {
+      "id": "5675f4f42119e61b",
+      "target": "d=f+p",
+      "output": "\\alpha=f+\\beta",
+      "exact": false,
+      "edits": 2,
+      "raw": [
+        "alpha",
+        "equal",
+        "f",
+        "plus",
+        "beta"
+      ],
+      "chosen": [
+        "alpha",
+        "equal",
+        "f",
+        "plus",
+        "beta"
+      ]
+    },
+    {
+      "id": "bf80a3336f5908ac",
+      "target": "K(x)<h",
+      "output": "K(x)<h",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "K",
+        "lparen",
+        "x",
+        "rparen",
+        "lt",
+        "h"
+      ],
+      "chosen": [
+        "K",
+        "lparen",
+        "x",
+        "rparen",
+        "lt",
+        "h"
+      ]
+    },
+    {
+      "id": "820abb245a18e9f4",
+      "target": "AG(p)",
+      "output": "A6(p)",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "A",
+        "6",
+        "lparen",
+        "p",
+        "rparen"
+      ],
+      "chosen": [
+        "A",
+        "6",
+        "lparen",
+        "p",
+        "rparen"
+      ]
+    },
+    {
+      "id": "42bc101808bdfbfe",
+      "target": "H_{p}(S^{n})",
+      "output": "H_{p}(S^{n})",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "H",
+        "p",
+        "lparen",
+        "S",
+        "n",
+        "rparen"
+      ],
+      "chosen": [
+        "H",
+        "p",
+        "lparen",
+        "S",
+        "n",
+        "rparen"
+      ]
+    },
+    {
+      "id": "5187e892392bde8b",
+      "target": "a^{2}=b^{2}",
+      "output": "a^{2}=b^{2}",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "a",
+        "2",
+        "equal",
+        "b",
+        "2"
+      ],
+      "chosen": [
+        "a",
+        "2",
+        "equal",
+        "b",
+        "2"
+      ]
+    },
+    {
+      "id": "6f2fafb066a31120",
+      "target": "dN_{R}",
+      "output": "dN_{R}",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "d",
+        "N",
+        "R"
+      ],
+      "chosen": [
+        "d",
+        "N",
+        "R"
+      ]
+    },
+    {
+      "id": "097c52a47283b234",
+      "target": "-h(p_{i})",
+      "output": "-|_{7}(|^{3}i)",
+      "exact": false,
+      "edits": 9,
+      "raw": [
+        "minus",
+        "vbar",
+        "7",
+        "lparen",
+        "vbar",
+        "3",
+        "i",
+        "rparen"
+      ],
+      "chosen": [
+        "minus",
+        "vbar",
+        "7",
+        "lparen",
+        "vbar",
+        "3",
+        "i",
+        "rparen"
+      ]
+    },
+    {
+      "id": "51e138a32b53c889",
+      "target": "C=23nF",
+      "output": "C=23_{n}F",
+      "exact": false,
+      "edits": 3,
+      "raw": [
+        "C",
+        "equal",
+        "2",
+        "3",
+        "n",
+        "F"
+      ],
+      "chosen": [
+        "C",
+        "equal",
+        "2",
+        "3",
+        "n",
+        "F"
+      ]
+    },
+    {
+      "id": "5dec8c424a4579a3",
+      "target": "Ae^{r}",
+      "output": "A\\psi",
+      "exact": false,
+      "edits": 5,
+      "raw": [
+        "A",
+        "psi"
+      ],
+      "chosen": [
+        "A",
+        "psi"
+      ]
+    },
+    {
+      "id": "bfdc951aca6ab820",
+      "target": "1-p_{1}",
+      "output": "/-\\phi1",
+      "exact": false,
+      "edits": 5,
+      "raw": [
+        "slash",
+        "minus",
+        "phi",
+        "1"
+      ],
+      "chosen": [
+        "slash",
+        "minus",
+        "phi",
+        "1"
+      ]
+    },
+    {
+      "id": "3ff9647b5e115360",
+      "target": "2N_{k}",
+      "output": "2\\mathbb{N}_{1}<",
+      "exact": false,
+      "edits": 5,
+      "raw": [
+        "2",
+        "naturals",
+        "1",
+        "lt"
+      ],
+      "chosen": [
+        "2",
+        "naturals",
+        "1",
+        "lt"
+      ]
+    },
+    {
+      "id": "0ec544b74de1834d",
+      "target": "t/X_{t}",
+      "output": "t\\mu_{t}",
+      "exact": false,
+      "edits": 2,
+      "raw": [
+        "t",
+        "mu",
+        "t"
+      ],
+      "chosen": [
+        "t",
+        "mu",
+        "t"
+      ]
+    },
+    {
+      "id": "04567c62a106c223",
+      "target": "X+Y>10",
+      "output": "x+\\setminus|>10",
+      "exact": false,
+      "edits": 3,
+      "raw": [
+        "X",
+        "plus",
+        "setminus",
+        "vbar",
+        "gt",
+        "1",
+        "0"
+      ],
+      "chosen": [
+        "x",
+        "plus",
+        "setminus",
+        "vbar",
+        "gt",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "c1b41d552299a5e3",
+      "target": "OP_{1}",
+      "output": "\\sigma_{P1}",
+      "exact": false,
+      "edits": 3,
+      "raw": [
+        "sigma",
+        "P",
+        "1"
+      ],
+      "chosen": [
+        "sigma",
+        "P",
+        "1"
+      ]
+    },
+    {
+      "id": "19a83cf9750a8851",
+      "target": "s<t",
+      "output": "s<t",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "s",
+        "lt",
+        "t"
+      ],
+      "chosen": [
+        "s",
+        "lt",
+        "t"
+      ]
+    },
+    {
+      "id": "2bfc4804af51bb65",
+      "target": "t_{e}^{l}",
+      "output": "t_{e}^{l}",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "t",
+        "e",
+        "l"
+      ],
+      "chosen": [
+        "t",
+        "e",
+        "l"
+      ]
+    },
+    {
+      "id": "efdd473d7b1c1c55",
+      "target": "r(X)",
+      "output": "r(x)",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "r",
+        "lparen",
+        "x",
+        "rparen"
+      ],
+      "chosen": [
+        "r",
+        "lparen",
+        "x",
+        "rparen"
+      ]
+    },
+    {
+      "id": "5593fe762b3ddd8c",
+      "target": "Y-XU",
+      "output": "Y-xU",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "Y",
+        "minus",
+        "times",
+        "U"
+      ],
+      "chosen": [
+        "Y",
+        "minus",
+        "x",
+        "U"
+      ]
+    },
+    {
+      "id": "8361304d06f8a577",
+      "target": "f<g",
+      "output": "f<g",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "f",
+        "lt",
+        "g"
+      ],
+      "chosen": [
+        "f",
+        "lt",
+        "g"
+      ]
+    },
+    {
+      "id": "403dfe269228a55b",
+      "target": "c>2a",
+      "output": "c>2a",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "c",
+        "gt",
+        "2",
+        "a"
+      ],
+      "chosen": [
+        "c",
+        "gt",
+        "2",
+        "a"
+      ]
+    },
+    {
+      "id": "836d7ff0ca539e5c",
+      "target": "x=c_{1}",
+      "output": "2C=\\subset(",
+      "exact": false,
+      "edits": 7,
+      "raw": [
+        "2",
+        "C",
+        "equal",
+        "subset",
+        "lparen"
+      ],
+      "chosen": [
+        "2",
+        "C",
+        "equal",
+        "subset",
+        "lparen"
+      ]
+    },
+    {
+      "id": "12bcc177ea4982bc",
+      "target": "E>E_{0}",
+      "output": "E>E_{0}",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "E",
+        "gt",
+        "E",
+        "0"
+      ],
+      "chosen": [
+        "E",
+        "gt",
+        "E",
+        "0"
+      ]
+    },
+    {
+      "id": "9bb5ea3c9c2c48c2",
+      "target": "0+ix",
+      "output": "0+i_{x}",
+      "exact": false,
+      "edits": 3,
+      "raw": [
+        "0",
+        "plus",
+        "i",
+        "times"
+      ],
+      "chosen": [
+        "0",
+        "plus",
+        "i",
+        "x"
+      ]
+    },
+    {
+      "id": "8236348562152875",
+      "target": "4m-2",
+      "output": "4m-2",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "4",
+        "m",
+        "minus",
+        "2"
+      ],
+      "chosen": [
+        "4",
+        "m",
+        "minus",
+        "2"
+      ]
+    },
+    {
+      "id": "32b70c0c25b48510",
+      "target": "z=u^{3}",
+      "output": "z=u^{3}",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "z",
+        "equal",
+        "u",
+        "3"
+      ],
+      "chosen": [
+        "z",
+        "equal",
+        "u",
+        "3"
+      ]
+    },
+    {
+      "id": "d8792002efad5e8c",
+      "target": "I_{1}=I",
+      "output": "I_{1}=I",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "I",
+        "1",
+        "equal",
+        "I"
+      ],
+      "chosen": [
+        "I",
+        "1",
+        "equal",
+        "I"
+      ]
+    },
+    {
+      "id": "17d876c289038d50",
+      "target": "10^{n}+27",
+      "output": "10^{n}+27",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "vbar",
+        "0",
+        "n",
+        "plus",
+        "2",
+        "7"
+      ],
+      "chosen": [
+        "1",
+        "0",
+        "n",
+        "plus",
+        "2",
+        "7"
+      ]
+    },
+    {
+      "id": "7673795c06de09fc",
+      "target": "(A+P)U",
+      "output": "(A+p)U",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "lparen",
+        "A",
+        "plus",
+        "p",
+        "rparen",
+        "U"
+      ],
+      "chosen": [
+        "lparen",
+        "A",
+        "plus",
+        "p",
+        "rparen",
+        "U"
+      ]
+    },
+    {
+      "id": "8f02cb9ad9603617",
+      "target": "N_{b}^{r}",
+      "output": "1V_{b}^{r}",
+      "exact": false,
+      "edits": 2,
+      "raw": [
+        "1",
+        "V",
+        "r",
+        "b"
+      ],
+      "chosen": [
+        "1",
+        "V",
+        "r",
+        "b"
+      ]
+    },
+    {
+      "id": "8e51c73ea2f6f2fe",
+      "target": "R_{e}<1",
+      "output": "R_{e}<1",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "R",
+        "e",
+        "lt",
+        "1"
+      ],
+      "chosen": [
+        "R",
+        "e",
+        "lt",
+        "1"
+      ]
+    },
+    {
+      "id": "76dc0e0859255933",
+      "target": "F_{r}=-kx",
+      "output": "\\pm v=-kx",
+      "exact": false,
+      "edits": 5,
+      "raw": [
+        "pm",
+        "v",
+        "equal",
+        "minus",
+        "k",
+        "times"
+      ],
+      "chosen": [
+        "pm",
+        "v",
+        "equal",
+        "minus",
+        "k",
+        "x"
+      ]
+    },
+    {
+      "id": "61112a15e9c6126e",
+      "target": "h^{2}>n^{2}",
+      "output": "n^{2}>n^{2}",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "n",
+        "2",
+        "gt",
+        "n",
+        "2"
+      ],
+      "chosen": [
+        "n",
+        "2",
+        "gt",
+        "n",
+        "2"
+      ]
+    },
+    {
+      "id": "757d49d6d63162ba",
+      "target": "n=2^{m}+l",
+      "output": "h=2^{m}+l",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "h",
+        "equal",
+        "2",
+        "m",
+        "plus",
+        "l"
+      ],
+      "chosen": [
+        "h",
+        "equal",
+        "2",
+        "m",
+        "plus",
+        "l"
+      ]
+    },
+    {
+      "id": "6cea094eac973acd",
+      "target": "(uud)",
+      "output": "(uud)",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "lparen",
+        "u",
+        "u",
+        "d",
+        "rparen"
+      ],
+      "chosen": [
+        "lparen",
+        "u",
+        "u",
+        "d",
+        "rparen"
+      ]
+    },
+    {
+      "id": "05f2cc850a5bcbbd",
+      "target": "3n^{2}",
+      "output": "3_{n}^{2}",
+      "exact": false,
+      "edits": 3,
+      "raw": [
+        "3",
+        "n",
+        "2"
+      ],
+      "chosen": [
+        "3",
+        "n",
+        "2"
+      ]
+    },
+    {
+      "id": "360acf5beabf3748",
+      "target": "V_{i}=0",
+      "output": "u.=0",
+      "exact": false,
+      "edits": 5,
+      "raw": [
+        "u",
+        "decimal_point",
+        "equal",
+        "0"
+      ],
+      "chosen": [
+        "u",
+        "decimal_point",
+        "equal",
+        "0"
+      ]
+    },
+    {
+      "id": "14d251f0769b9940",
+      "target": "I_{9}^{w}",
+      "output": "I_{g}^{w}",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "I",
+        "g",
+        "w"
+      ],
+      "chosen": [
+        "I",
+        "g",
+        "w"
+      ]
+    },
+    {
+      "id": "bca8fdf564a8cd50",
+      "target": "0<x",
+      "output": "0<x",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "0",
+        "lt",
+        "times"
+      ],
+      "chosen": [
+        "0",
+        "lt",
+        "x"
+      ]
+    },
+    {
+      "id": "a204b1f6c8fc8e67",
+      "target": "F(b)",
+      "output": "F(b)",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "F",
+        "lparen",
+        "b",
+        "rparen"
+      ],
+      "chosen": [
+        "F",
+        "lparen",
+        "b",
+        "rparen"
+      ]
+    },
+    {
+      "id": "86ec26ab626299f0",
+      "target": "f(x_{0})",
+      "output": "f(x_{0})",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "f",
+        "lparen",
+        "X",
+        "0",
+        "rparen"
+      ],
+      "chosen": [
+        "f",
+        "lparen",
+        "x",
+        "0",
+        "rparen"
+      ]
+    },
+    {
+      "id": "d8f0007c3044902c",
+      "target": "p^{2}(+)a",
+      "output": "P^{2}(+)a",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "P",
+        "2",
+        "lparen",
+        "plus",
+        "rparen",
+        "a"
+      ],
+      "chosen": [
+        "P",
+        "2",
+        "lparen",
+        "plus",
+        "rparen",
+        "a"
+      ]
+    },
+    {
+      "id": "8f4eaff75cb85ddc",
+      "target": "D(E)",
+      "output": "D(E)",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "D",
+        "lparen",
+        "E",
+        "rparen"
+      ],
+      "chosen": [
+        "D",
+        "lparen",
+        "E",
+        "rparen"
+      ]
+    },
+    {
+      "id": "500818c61df2af1f",
+      "target": "p(a)=b",
+      "output": "p(-)=b",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "p",
+        "lparen",
+        "minus",
+        "rparen",
+        "equal",
+        "b"
+      ],
+      "chosen": [
+        "p",
+        "lparen",
+        "minus",
+        "rparen",
+        "equal",
+        "b"
+      ]
+    },
+    {
+      "id": "2d79c4ce6a8e647c",
+      "target": "F(A^{p})",
+      "output": "F(A^{p})",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "F",
+        "lparen",
+        "A",
+        "p",
+        "rparen"
+      ],
+      "chosen": [
+        "F",
+        "lparen",
+        "A",
+        "p",
+        "rparen"
+      ]
+    },
+    {
+      "id": "d564657d85e4a353",
+      "target": "v_{n}(m_{1})",
+      "output": "V_{n}(m))",
+      "exact": false,
+      "edits": 5,
+      "raw": [
+        "V",
+        "n",
+        "lparen",
+        "m",
+        "1",
+        "rparen"
+      ],
+      "chosen": [
+        "V",
+        "n",
+        "lparen",
+        "m",
+        "rparen",
+        "rparen"
+      ]
+    },
+    {
+      "id": "f35a00a3e529e1eb",
+      "target": "Ta<Ta_{c}",
+      "output": "\\pi<T_{ac}",
+      "exact": false,
+      "edits": 4,
+      "raw": [
+        "pi",
+        "lt",
+        "T",
+        "a",
+        "c"
+      ],
+      "chosen": [
+        "pi",
+        "lt",
+        "T",
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "fbb5728ab37a503b",
+      "target": "p=24",
+      "output": "P=24",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "P",
+        "equal",
+        "2",
+        "4"
+      ],
+      "chosen": [
+        "P",
+        "equal",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "1bafb5f5b772dabf",
+      "target": "r_{i}^{2}=id",
+      "output": "\\sqrt{}_{i}\\div u",
+      "exact": false,
+      "edits": 8,
+      "raw": [
+        "sqrt",
+        "i",
+        "div",
+        "u"
+      ],
+      "chosen": [
+        "sqrt",
+        "i",
+        "div",
+        "u"
+      ]
+    },
+    {
+      "id": "9687d9600b659f12",
+      "target": "P_{4}=1",
+      "output": "P_{4}=1",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "P",
+        "4",
+        "equal",
+        "1"
+      ],
+      "chosen": [
+        "P",
+        "4",
+        "equal",
+        "1"
+      ]
+    },
+    {
+      "id": "49f05cc473942f04",
+      "target": "N+1=p^{n}",
+      "output": "N+1=P^{n}",
+      "exact": false,
+      "edits": 1,
+      "raw": [
+        "N",
+        "plus",
+        "1",
+        "equal",
+        "P",
+        "n"
+      ],
+      "chosen": [
+        "N",
+        "plus",
+        "1",
+        "equal",
+        "P",
+        "n"
+      ]
+    },
+    {
+      "id": "0035f266d1df31e1",
+      "target": "1-C^{2}",
+      "output": "1-C^{2}",
+      "exact": true,
+      "edits": 0,
+      "raw": [
+        "vbar",
+        "minus",
+        "C",
+        "2"
+      ],
+      "chosen": [
+        "1",
+        "minus",
+        "C",
+        "2"
+      ]
+    },
+    {
+      "id": "53b36a0d8c6856c6",
+      "target": "K(k)",
+      "output": "|<(|\\Delta",
+      "exact": false,
+      "edits": 4,
+      "raw": [
+        "vbar",
+        "lt",
+        "lparen",
+        "vbar",
+        "upper_delta"
+      ],
+      "chosen": [
+        "vbar",
+        "lt",
+        "lparen",
+        "vbar",
+        "upper_delta"
+      ]
+    }
+  ],
+  "ink_sha256": "2e33285db3c18a99ecd56c9d273c0ac31ea16b270bbcfe972c3af2ed2ce9615e"
+}

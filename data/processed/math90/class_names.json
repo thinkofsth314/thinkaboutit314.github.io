@@ -1,0 +1,452 @@
+[
+  {
+    "index": 0,
+    "label": "0",
+    "display": "0"
+  },
+  {
+    "index": 1,
+    "label": "1",
+    "display": "1"
+  },
+  {
+    "index": 2,
+    "label": "2",
+    "display": "2"
+  },
+  {
+    "index": 3,
+    "label": "3",
+    "display": "3"
+  },
+  {
+    "index": 4,
+    "label": "4",
+    "display": "4"
+  },
+  {
+    "index": 5,
+    "label": "5",
+    "display": "5"
+  },
+  {
+    "index": 6,
+    "label": "6",
+    "display": "6"
+  },
+  {
+    "index": 7,
+    "label": "7",
+    "display": "7"
+  },
+  {
+    "index": 8,
+    "label": "8",
+    "display": "8"
+  },
+  {
+    "index": 9,
+    "label": "9",
+    "display": "9"
+  },
+  {
+    "index": 10,
+    "label": "plus",
+    "display": "+"
+  },
+  {
+    "index": 11,
+    "label": "decimal_point",
+    "display": "."
+  },
+  {
+    "index": 12,
+    "label": "div",
+    "display": "÷"
+  },
+  {
+    "index": 13,
+    "label": "equal",
+    "display": "="
+  },
+  {
+    "index": 14,
+    "label": "integral",
+    "display": "∫"
+  },
+  {
+    "index": 15,
+    "label": "times",
+    "display": "×"
+  },
+  {
+    "index": 16,
+    "label": "pi",
+    "display": "π"
+  },
+  {
+    "index": 17,
+    "label": "sqrt",
+    "display": "√"
+  },
+  {
+    "index": 18,
+    "label": "minus",
+    "display": "−"
+  },
+  {
+    "index": 19,
+    "label": "sum",
+    "display": "∑"
+  },
+  {
+    "index": 20,
+    "label": "x",
+    "display": "x"
+  },
+  {
+    "index": 21,
+    "label": "y",
+    "display": "y"
+  },
+  {
+    "index": 22,
+    "label": "z",
+    "display": "z"
+  },
+  {
+    "index": 23,
+    "label": "partial",
+    "display": "∂"
+  },
+  {
+    "index": 24,
+    "label": "infinity",
+    "display": "∞"
+  },
+  {
+    "index": 25,
+    "label": "nabla",
+    "display": "∇"
+  },
+  {
+    "index": 26,
+    "label": "oint",
+    "display": "∮"
+  },
+  {
+    "index": 27,
+    "label": "prod",
+    "display": "∏"
+  },
+  {
+    "index": 28,
+    "label": "alpha",
+    "display": "α"
+  },
+  {
+    "index": 29,
+    "label": "beta",
+    "display": "β"
+  },
+  {
+    "index": 30,
+    "label": "gamma",
+    "display": "γ"
+  },
+  {
+    "index": 31,
+    "label": "delta",
+    "display": "δ"
+  },
+  {
+    "index": 32,
+    "label": "epsilon",
+    "display": "ε"
+  },
+  {
+    "index": 33,
+    "label": "zeta",
+    "display": "ζ"
+  },
+  {
+    "index": 34,
+    "label": "eta",
+    "display": "η"
+  },
+  {
+    "index": 35,
+    "label": "theta",
+    "display": "θ"
+  },
+  {
+    "index": 36,
+    "label": "kappa",
+    "display": "κ"
+  },
+  {
+    "index": 37,
+    "label": "lambda",
+    "display": "λ"
+  },
+  {
+    "index": 38,
+    "label": "mu",
+    "display": "μ"
+  },
+  {
+    "index": 39,
+    "label": "xi",
+    "display": "ξ"
+  },
+  {
+    "index": 40,
+    "label": "rho",
+    "display": "ρ"
+  },
+  {
+    "index": 41,
+    "label": "sigma",
+    "display": "σ"
+  },
+  {
+    "index": 42,
+    "label": "tau",
+    "display": "τ"
+  },
+  {
+    "index": 43,
+    "label": "phi",
+    "display": "φ"
+  },
+  {
+    "index": 44,
+    "label": "psi",
+    "display": "ψ"
+  },
+  {
+    "index": 45,
+    "label": "omega",
+    "display": "ω"
+  },
+  {
+    "index": 46,
+    "label": "upper_gamma",
+    "display": "Γ"
+  },
+  {
+    "index": 47,
+    "label": "upper_delta",
+    "display": "Δ"
+  },
+  {
+    "index": 48,
+    "label": "upper_phi",
+    "display": "Φ"
+  },
+  {
+    "index": 49,
+    "label": "upper_omega",
+    "display": "Ω"
+  },
+  {
+    "index": 50,
+    "label": "naturals",
+    "display": "ℕ"
+  },
+  {
+    "index": 51,
+    "label": "integers",
+    "display": "ℤ"
+  },
+  {
+    "index": 52,
+    "label": "rationals",
+    "display": "ℚ"
+  },
+  {
+    "index": 53,
+    "label": "reals",
+    "display": "ℝ"
+  },
+  {
+    "index": 54,
+    "label": "complex",
+    "display": "ℂ"
+  },
+  {
+    "index": 55,
+    "label": "in",
+    "display": "∈"
+  },
+  {
+    "index": 56,
+    "label": "notin",
+    "display": "∉"
+  },
+  {
+    "index": 57,
+    "label": "subset",
+    "display": "⊂"
+  },
+  {
+    "index": 58,
+    "label": "subseteq",
+    "display": "⊆"
+  },
+  {
+    "index": 59,
+    "label": "supset",
+    "display": "⊃"
+  },
+  {
+    "index": 60,
+    "label": "supseteq",
+    "display": "⊇"
+  },
+  {
+    "index": 61,
+    "label": "cup",
+    "display": "∪"
+  },
+  {
+    "index": 62,
+    "label": "cap",
+    "display": "∩"
+  },
+  {
+    "index": 63,
+    "label": "emptyset",
+    "display": "∅"
+  },
+  {
+    "index": 64,
+    "label": "forall",
+    "display": "∀"
+  },
+  {
+    "index": 65,
+    "label": "exists",
+    "display": "∃"
+  },
+  {
+    "index": 66,
+    "label": "neg",
+    "display": "¬"
+  },
+  {
+    "index": 67,
+    "label": "wedge",
+    "display": "∧"
+  },
+  {
+    "index": 68,
+    "label": "vee",
+    "display": "∨"
+  },
+  {
+    "index": 69,
+    "label": "to",
+    "display": "→"
+  },
+  {
+    "index": 70,
+    "label": "implies",
+    "display": "⇒"
+  },
+  {
+    "index": 71,
+    "label": "iff",
+    "display": "⇔"
+  },
+  {
+    "index": 72,
+    "label": "mapsto",
+    "display": "↦"
+  },
+  {
+    "index": 73,
+    "label": "leftright",
+    "display": "↔"
+  },
+  {
+    "index": 74,
+    "label": "lt",
+    "display": "<"
+  },
+  {
+    "index": 75,
+    "label": "gt",
+    "display": ">"
+  },
+  {
+    "index": 76,
+    "label": "leq",
+    "display": "≤"
+  },
+  {
+    "index": 77,
+    "label": "geq",
+    "display": "≥"
+  },
+  {
+    "index": 78,
+    "label": "neq",
+    "display": "≠"
+  },
+  {
+    "index": 79,
+    "label": "approx",
+    "display": "≈"
+  },
+  {
+    "index": 80,
+    "label": "equiv",
+    "display": "≡"
+  },
+  {
+    "index": 81,
+    "label": "sim",
+    "display": "∼"
+  },
+  {
+    "index": 82,
+    "label": "propto",
+    "display": "∝"
+  },
+  {
+    "index": 83,
+    "label": "perp",
+    "display": "⊥"
+  },
+  {
+    "index": 84,
+    "label": "parallel",
+    "display": "∥"
+  },
+  {
+    "index": 85,
+    "label": "pm",
+    "display": "±"
+  },
+  {
+    "index": 86,
+    "label": "oplus",
+    "display": "⊕"
+  },
+  {
+    "index": 87,
+    "label": "otimes",
+    "display": "⊗"
+  },
+  {
+    "index": 88,
+    "label": "therefore",
+    "display": "∴"
+  },
+  {
+    "index": 89,
+    "label": "because",
+    "display": "∵"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "isolated_train": 3895,
+  "isolated_val": 793,
+  "aligned_train": 15698,
+  "train_count": 19593,
+  "classes": 158,
+  "train_ids": 6572,
+  "line_validation": 60,
+  "line_unseen": 100,
+  "excluded_labels": 240,
+  "seed": 209
+}
